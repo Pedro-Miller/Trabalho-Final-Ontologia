@@ -243,26 +243,122 @@ def main():
             "fonte": "GeneralizationSet",
         })
 
-    # --- R7 estrutural UFO ---
-    regras.append({
-        "id": "R7",
-        "tipo": "estrutural_ufo",
-        "relacao": "Metamodelo OntoUML/UFO",
-        "relacao_id": None,
-        "regra_nl": (
-            "Regras estruturais UFO: um subkind não pode ser pai de um kind; "
-            "especializações devem preservar rigidez, identidade e estereótipos compatíveis "
-            "(ex.: Requirements Engineer é role/subkind de Stakeholder)."
-        ),
-        "formal": "subkind !< kind; identidade herdada do kind; rigidez preservada",
-        "erro_alvo": ["contradicao_estrutural"],
-        "fonte": "Metamodelo OntoUML/UFO",
-    })
+    # --- R7a–R7e: bloco de invariantes estruturais UFO ---
+    # Carrega estereótipos das classes-âncora (extraídos de Duarte et al., 2018)
+    estereotipos_path = Path("data/estereotipos_reqon.json")
+    estereotipos = {}
+    if estereotipos_path.exists():
+        with open(estereotipos_path, encoding="utf-8") as ef:
+            estereotipos = json.load(ef).get("classes", {})
 
-    # Ordena R1..Rn
+    bloco_r7 = [
+        {
+            "id": "R7a",
+            "tipo": "estrutural_ufo",
+            "relacao": "Invariante de rigidez: kind não pode ser supertipo de kind",
+            "relacao_id": None,
+            "regra_nl": (
+                "Um «kind» não pode ser supertipo (direto ou indireto) de outro «kind». "
+                "Cada «kind» fornece seu próprio princípio de identidade, e identidades distintas "
+                "não podem ser unificadas por especialização."
+            ),
+            "formal": "∀ c1, c2: kind(c1) ∧ kind(c2) ∧ c1 ≠ c2 → ¬(c2 < c1)",
+            "erro_alvo": ["contradicao_estrutural"],
+            "exemplo_violacao": (
+                "Afirmar que 'Stakeholder' (kind) é supertipo de 'Requirement' (kind): "
+                "viola R7a porque unifica dois princípios de identidade distintos."
+            ),
+            "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)",
+        },
+        {
+            "id": "R7b",
+            "tipo": "estrutural_ufo",
+            "relacao": "Invariante de identidade: subkind precisa de provedor de identidade",
+            "relacao_id": None,
+            "regra_nl": (
+                "Um «subkind» deve ter exatamente um provedor de identidade («kind» ou «collective») "
+                "como ancestral direto ou indireto. Um «subkind» sem ancestral «kind» viola a "
+                "boa-formação do modelo."
+            ),
+            "formal": "∀ c: subkind(c) → ∃! k: kind_or_collective(k) ∧ k ∈ ancestors(c)",
+            "erro_alvo": ["contradicao_estrutural"],
+            "exemplo_violacao": (
+                "Afirmar que 'Functional Requirement' (subkind) não tem 'Requirement' (kind) "
+                "como ancestral — viola R7b."
+            ),
+            "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)",
+        },
+        {
+            "id": "R7c",
+            "tipo": "estrutural_ufo",
+            "relacao": "Invariante de rigidez: tipo anti-rígido não pode ser supertipo de rígido",
+            "relacao_id": None,
+            "regra_nl": (
+                "Um tipo anti-rígido («role» ou «phase») não pode ser supertipo de um tipo "
+                "rígido («kind», «subkind», «collective», «quantity», «relator»). "
+                "A rigidez do subtipo deve ser compatível com a do supertipo."
+            ),
+            "formal": "∀ c1, c2: (role(c1) ∨ phase(c1)) ∧ rigid(c2) → ¬(c2 < c1)",
+            "erro_alvo": ["contradicao_estrutural"],
+            "exemplo_violacao": (
+                "Afirmar que 'Requirements Engineer' (role) é supertipo de 'Stakeholder' (kind): "
+                "inverte a hierarquia de rigidez — viola R7c."
+            ),
+            "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)",
+        },
+        {
+            "id": "R7d",
+            "tipo": "estrutural_ufo",
+            "relacao": "Invariante de anti-rigidez relacional: role depende de relação",
+            "relacao_id": None,
+            "regra_nl": (
+                "Um «role» existe apenas em uma condição relacional: uma instância de um «role» "
+                "deve participar da relação que o fundamenta (ex.: 'Requirements Stakeholder' "
+                "só existe em relação a 'Stakeholder' via 'got from'/'interested in'; "
+                "'Requirements Engineer' só existe em relação a 'Stakeholder' e 'Requirement Document'). "
+                "Afirmar existência de um role sem a relação fundante viola R7d."
+            ),
+            "formal": "∀ x: role(x) → ∃ r: fundamenta(r, x)",
+            "erro_alvo": ["contradicao_estrutural", "omissao"],
+            "exemplo_violacao": (
+                "'Requirements Stakeholder' existe sem que haja vínculo com 'Stakeholder' "
+                "ou sem 'interested in' — viola R7d."
+            ),
+            "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)",
+        },
+        {
+            "id": "R7e",
+            "tipo": "estrutural_ufo",
+            "relacao": "Invariante de partição: disjunção/rigidez entre especializações irmãs",
+            "relacao_id": None,
+            "regra_nl": (
+                "Especializações que pertencem à mesma partição ({disjoint, complete} ou "
+                "{disjoint, incomplete}) não podem sobrepor-se numa instância. "
+                "Ex.: 'Simple Artifact' vs 'Composite Artifact' (partição mereológica); "
+                "'Information Item' vs 'Software Item' vs 'Document' (partição de natureza). "
+                "Reforça R3 e R8 no nível estrutural do metamodelo."
+            ),
+            "formal": "∀ c1, c2: same_partition(c1, c2) ∧ disjoint(c1, c2) → ¬(∃ x: x ∈ c1 ∩ c2)",
+            "erro_alvo": ["contradicao_estrutural", "contradicao_disjuncao"],
+            "exemplo_violacao": (
+                "Uma instância classificada simultaneamente como 'Simple Artifact' e 'Composite Artifact' "
+                "ou como 'Information Item' e 'Document' — viola R7e (reforça R3 e R8)."
+            ),
+            "fonte": "Metamodelo OntoUML/UFO; GeneralizationSets do ReqON",
+        },
+    ]
+
+    regras.extend(bloco_r7)
+
+    # Ordena R1..Rn, R7a..R7e
     def sort_key(r):
-        num = r["id"][1:]
-        return int(num) if num.isdigit() else 999
+        rid = r["id"][1:]
+        if rid.isdigit():
+            return (int(rid), "")
+        # Para IDs tipo "7a", "7b"
+        if len(rid) >= 2 and rid[:-1].isdigit():
+            return (int(rid[:-1]), rid[-1])
+        return (999, rid)
 
     regras.sort(key=sort_key)
 

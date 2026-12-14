@@ -1,0 +1,102 @@
+{
+  "fonte": "Duarte et al. (2018), Ontological Foundations for Software Requirements with a Focus on Requirements at Runtime, Applied Ontology",
+  "secoes_consultadas": ["4.4 (SPO)", "5 (SwO)", "6 (RSRO)"],
+  "nota": "Estereótipos recuperados da especificação textual/figuras do artigo, pois o serializador JSON do OntoUML/UFO Catalog gravou stereotype=null em todas as classes.",
+  "classes": {
+    "Stakeholder": {
+      "id": "1lAuaX6GAqACBAuc",
+      "estereotipo": "kind",
+      "superclasse_ufo": "Agent",
+      "evidencia": "UFO-C::Agent"
+    },
+    "Requirements Stakeholder": {
+      "id": "4f0daX6GAqACBBRg",
+      "estereotipo": "role",
+      "superclasse": "Stakeholder",
+      "evidencia": "Papel (role) desempenhado por um Stakeholder quando requisitos são elicitados"
+    },
+    "Requirements Engineer": {
+      "id": "lf8daX6GAqACBBRs",
+      "estereotipo": "role",
+      "superclasse": "Stakeholder",
+      "evidencia": "Subtipo de Stakeholder responsável por Requirements Document"
+    },
+    "Requirement": {
+      "id": "FoZ8SX6GAqACBBKj",
+      "estereotipo": "kind",
+      "superclasse_ufo": "Goal",
+      "evidencia": "Conteúdo proposicional de Stakeholder Intention que inere em Requirements Stakeholder"
+    },
+    "Functional Requirement": {
+      "id": "ACl8SX6GAqACBBKv",
+      "estereotipo": "subkind",
+      "superclasse": "Requirement",
+      "evidencia": "Subtipo rígido de Requirement que se refere a Software Function Universal"
+    },
+    "Non-functional Requirement": {
+      "id": "EAM1aX6GAqACBBIl",
+      "estereotipo": "subkind",
+      "superclasse": "Requirement",
+      "evidencia": "Subtipo rígido de Requirement que se refere a Quality Characteristic"
+    },
+    "Artifact": {
+      "id": "bi_5aX6GAqACBBGn",
+      "estereotipo": "kind",
+      "evidencia": "Base da partição mereológica e de natureza em SPO"
+    },
+    "Simple Artifact": {
+      "id": "mk4FaX6GAqACBBHB",
+      "estereotipo": "subkind",
+      "superclasse": "Artifact",
+      "evidencia": "Partição :mereological structure {disjoint, complete}; artefato atômico"
+    },
+    "Composite Artifact": {
+      "id": "99wFaX6GAqACBBGz",
+      "estereotipo": "subkind",
+      "superclasse": "Artifact",
+      "evidencia": "Partição :mereological structure {disjoint, complete}; composto por 2..* Artifacts"
+    },
+    "Information Item": {
+      "id": "mWMFaX6GAqACBBHV",
+      "estereotipo": "subkind",
+      "superclasse": "Artifact",
+      "evidencia": "Partição :nature {disjoint, incomplete}; informação para uso humano"
+    },
+    "Software Item": {
+      "id": "h2hcSX6GAqACBBGe",
+      "estereotipo": "subkind",
+      "superclasse": "Artifact",
+      "evidencia": "Partição :nature {disjoint, incomplete}; peça de software produzida no processo"
+    },
+    "Document": {
+      "id": "V7xcSX6GAqACBBGq",
+      "estereotipo": "subkind",
+      "superclasse": "Artifact",
+      "evidencia": "Partição :nature {disjoint, incomplete}; informação escrita/pictórica em formato predefinido"
+    },
+    "Requirement Artifact": {
+      "id": "c9Y8SX6GAqACBBIl",
+      "estereotipo": "subkind",
+      "superclasse": "Information Item",
+      "evidencia": "Descreve um Requirement; herda de Information Item (Simple Artifact)"
+    },
+    "Requirement Document": {
+      "id": "RMTtaX6GAqACBBQU",
+      "estereotipo": "subkind",
+      "superclasse": "Document",
+      "evidencia": "Documento composto por Requirement Artifacts (Composite Artifact)"
+    },
+    "Program": {
+      "id": "G9M8SX6GAqACBBI3",
+      "estereotipo": "subkind",
+      "superclasse": "Software Item",
+      "evidencia": "Constituído por Code; pretende implementar Program Specification"
+    },
+    "Program Specification": {
+      "id": "hKa8SX6GAqACBBJh",
+      "estereotipo": "subkind",
+      "superclasse": "Document",
+      "evidencia": "Descreve Software Function Universals e pretende satisfazer System Specification"
+    }
+  }
+}
