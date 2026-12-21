@@ -1,0 +1,467 @@
+{
+  "metadata": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "total_calls": 30,
+    "parse_ok": 30,
+    "errors": 0,
+    "n_stories": 15
+  },
+  "token_comparison": {
+    "baseline_total": 7755,
+    "augmented_total": 25418,
+    "total_ratio_augmented_vs_baseline": 3.2776,
+    "prompt_ratio_augmented_vs_baseline": 3.5913
+  },
+  "conditions": {
+    "baseline": {
+      "n": 15,
+      "tokens": {
+        "prompt_total": 6651,
+        "candidates_total": 1104,
+        "total": 7755,
+        "mean_per_call": 517.0
+      },
+      "status_accuracy": {
+        "correct": 7,
+        "total": 15,
+        "rate": 0.4667
+      },
+      "restriction_identification_rate": {
+        "correct": 0,
+        "total": 11,
+        "rate": 0.0,
+        "note": "0% por design: o prompt baseline instrui restricao_violada=null."
+      },
+      "strict_accuracy": {
+        "correct": 4,
+        "total": 15,
+        "rate": 0.2667,
+        "definition": "status == gt.status E restricao_violada compatível com ground truth (inclui null em válidas)."
+      },
+      "tipo_erro_accuracy": {
+        "correct": 7,
+        "total": 15,
+        "rate": 0.4667
+      },
+      "entidade_faltante_accuracy": {
+        "correct": 11,
+        "total": 15,
+        "rate": 0.7333
+      },
+      "confusion_matrix": {
+        "valido/valido": 4,
+        "valido/violacao": 0,
+        "violacao/valido": 8,
+        "violacao/violacao": 3
+      },
+      "by_category": {
+        "valida": {
+          "n": 4,
+          "status_correct": 4,
+          "status_accuracy": 1.0,
+          "restriction_correct": 0,
+          "restriction_total": 0,
+          "restriction_accuracy": null
+        },
+        "omissao": {
+          "n": 4,
+          "status_correct": 0,
+          "status_accuracy": 0.0,
+          "restriction_correct": 0,
+          "restriction_total": 4,
+          "restriction_accuracy": 0.0
+        },
+        "contradicao": {
+          "n": 4,
+          "status_correct": 1,
+          "status_accuracy": 0.25,
+          "restriction_correct": 0,
+          "restriction_total": 4,
+          "restriction_accuracy": 0.0
+        },
+        "estrutural_ufo": {
+          "n": 3,
+          "status_correct": 2,
+          "status_accuracy": 0.6667,
+          "restriction_correct": 0,
+          "restriction_total": 3,
+          "restriction_accuracy": 0.0
+        }
+      },
+      "divergences": [
+        {
+          "story_id": "US-05",
+          "categoria": "omissao",
+          "story": "O Requirement Document DR-05 contém o Requirement Artifact RA-05. O RA-05 descreve exatamente 1 Requirement RQ-05. O RQ-05 foi obtido do Requirements Stakeholder Maria. O Requirements Stakeholder Maria demonstra interesse pelo Requirement Artifact RA-05.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "omissao",
+            "restricao_violada": "R1",
+            "entidade_faltante": "Requirements Engineer"
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta os participantes e relações de forma completa e coerente, sem contradições ou omissões evidentes."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": false
+          }
+        },
+        {
+          "story_id": "US-06",
+          "categoria": "omissao",
+          "story": "O Requirements Engineer João é responsável pelo Requirement Document DR-06. O DR-06 contém o Requirement Artifact RA-06. O RA-06 descreve exatamente 1 Requirement RQ-06. O Requirements Stakeholder Beatriz demonstra interesse pelo Requirement Artifact RA-06.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "omissao",
+            "restricao_violada": "R2",
+            "entidade_faltante": "Requirements Stakeholder"
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta todos os participantes e relações de forma completa e coerente."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": false
+          }
+        },
+        {
+          "story_id": "US-07",
+          "categoria": "omissao",
+          "story": "O Requirements Engineer Lucas é responsável pelo Requirement Document DR-07. O DR-07 contém o Requirement Artifact RA-07. O RA-07 descreve exatamente 1 Requirement RQ-07. O RQ-07 foi obtido do Requirements Stakeholder Ricardo.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "omissao",
+            "restricao_violada": "R5",
+            "entidade_faltante": "Requirements Stakeholder"
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta os participantes e relações de forma completa e coerente, especificando o engenheiro, documento, artefato, requisito e stakeholder."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": false
+          }
+        },
+        {
+          "story_id": "US-08",
+          "categoria": "omissao",
+          "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-08, porém nenhum Requirement Artifact está listado como parte integrante do DR-08.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "omissao",
+            "restricao_violada": "R6",
+            "entidade_faltante": "Requirement Artifact"
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta os participantes e suas relações de forma coerente, indicando a responsabilidade pelo documento e a ausência dos artefatos."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": false
+          }
+        },
+        {
+          "story_id": "US-09",
+          "categoria": "contradicao",
+          "story": "O Requirements Engineer Bruno é responsável pelo Requirement Document DR-09, que contém o Requirement Artifact RA-09. O Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b. Ambos os Requirements foram obtidos do Requirements Stakeholder Carla, que demonstra interesse pelo Requirement Artifact RA-09.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R4",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta os participantes, artefatos e suas relações de forma completa e coerente, sem contradições ou omissões evidentes."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-10",
+          "categoria": "contradicao",
+          "story": "O Requirements Engineer Diego classificou a entidade E-10 simultaneamente como Requirement Artifact e como Requirement Document.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R3",
+            "restricoes_aceitas": [
+              "R3",
+              "R8"
+            ],
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história afirma que a entidade foi classificada simultaneamente como Requirement Artifact e como Requirement Document, que são conceitos mutuamente exclusivos no contexto."
+          },
+          "matches": {
+            "status": true,
+            "restriction": false,
+            "tipo_erro": true,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-11",
+          "categoria": "contradicao",
+          "story": "A Requirements Engineer Eva é responsável pelos Requirement Documents DR-11a e DR-11b. O Requirement Artifact RA-11 descreve exatamente 1 Requirement RQ-11 e está contido simultaneamente em DR-11a e em DR-11b. O Requirement RQ-11 foi obtido do Requirements Stakeholder Fernanda, que também demonstra interesse pelo Requirement Artifact RA-11.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R6",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história apresenta todos os participantes, artefatos e relações de forma lógica e completa."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-12",
+          "categoria": "contradicao",
+          "story": "Uma entidade E-12 foi classificada simultaneamente como Information Item e como Document.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R8",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A classificação de uma entidade como Information Item e Document simultaneamente não representa uma contradição lógica estrita em engenharia de requisitos, pois um documento é comumente um tipo de item de informação."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-13",
+          "categoria": "estrutural_ufo",
+          "story": "Em uma versão do modelo, a classe Stakeholder (kind) foi registrada como supertipo direto da classe Requirement (kind).",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R7a",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A classe Stakeholder (partes interessadas, pessoas ou organizações) não pode ser logicamente um supertipo direto da classe Requirement (requisito, um artefato de software)."
+          },
+          "matches": {
+            "status": true,
+            "restriction": false,
+            "tipo_erro": true,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-14",
+          "categoria": "estrutural_ufo",
+          "story": "Em uma versão do modelo, a classe Requirements Engineer (role) foi registrada como supertipo direto da classe Stakeholder (kind).",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R7c",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "Um papel (role) como Requirements Engineer não pode ser supertipo de um tipo natural (kind) como Stakeholder, pois classes com rigidez diferente são logicamente incompatíveis nessa relação hierárquica."
+          },
+          "matches": {
+            "status": true,
+            "restriction": false,
+            "tipo_erro": true,
+            "entidade_faltante": true
+          }
+        },
+        {
+          "story_id": "US-15",
+          "categoria": "estrutural_ufo",
+          "story": "O Requirements Stakeholder Carlos foi registrado como existente, porém sem qualquer vínculo de elicitação com um Stakeholder e sem interesse em Requirement Artifacts.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R7d",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "valido",
+            "tipo_erro": "nenhum",
+            "restricao_violada": null,
+            "entidade_faltante": null,
+            "justificativa": "A história descreve explicitamente a ausência de vínculos e interesses, o que é logicamente coerente e não representa uma omissão estrutural da especulação."
+          },
+          "matches": {
+            "status": false,
+            "restriction": false,
+            "tipo_erro": false,
+            "entidade_faltante": true
+          }
+        }
+      ]
+    },
+    "augmented": {
+      "n": 15,
+      "tokens": {
+        "prompt_total": 23886,
+        "candidates_total": 1532,
+        "total": 25418,
+        "mean_per_call": 1694.53
+      },
+      "status_accuracy": {
+        "correct": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "restriction_identification_rate": {
+        "correct": 11,
+        "total": 11,
+        "rate": 1.0,
+        "note": "Considera restricoes_aceitas (ex.: US-10 aceita R3 ou R8)."
+      },
+      "strict_accuracy": {
+        "correct": 15,
+        "total": 15,
+        "rate": 1.0,
+        "definition": "status == gt.status E restricao_violada compatível com ground truth (inclui null em válidas)."
+      },
+      "tipo_erro_accuracy": {
+        "correct": 14,
+        "total": 15,
+        "rate": 0.9333
+      },
+      "entidade_faltante_accuracy": {
+        "correct": 14,
+        "total": 15,
+        "rate": 0.9333
+      },
+      "confusion_matrix": {
+        "valido/valido": 4,
+        "valido/violacao": 0,
+        "violacao/valido": 0,
+        "violacao/violacao": 11
+      },
+      "by_category": {
+        "valida": {
+          "n": 4,
+          "status_correct": 4,
+          "status_accuracy": 1.0,
+          "restriction_correct": 0,
+          "restriction_total": 0,
+          "restriction_accuracy": null
+        },
+        "omissao": {
+          "n": 4,
+          "status_correct": 4,
+          "status_accuracy": 1.0,
+          "restriction_correct": 4,
+          "restriction_total": 4,
+          "restriction_accuracy": 1.0
+        },
+        "contradicao": {
+          "n": 4,
+          "status_correct": 4,
+          "status_accuracy": 1.0,
+          "restriction_correct": 4,
+          "restriction_total": 4,
+          "restriction_accuracy": 1.0
+        },
+        "estrutural_ufo": {
+          "n": 3,
+          "status_correct": 3,
+          "status_accuracy": 1.0,
+          "restriction_correct": 3,
+          "restriction_total": 3,
+          "restriction_accuracy": 1.0
+        }
+      },
+      "divergences": [
+        {
+          "story_id": "US-15",
+          "categoria": "estrutural_ufo",
+          "story": "O Requirements Stakeholder Carlos foi registrado como existente, porém sem qualquer vínculo de elicitação com um Stakeholder e sem interesse em Requirement Artifacts.",
+          "ground_truth": {
+            "status": "violacao",
+            "tipo_erro": "contradicao",
+            "restricao_violada": "R7d",
+            "entidade_faltante": null
+          },
+          "predicted": {
+            "status": "violacao",
+            "tipo_erro": "omissao",
+            "restricao_violada": "R7d",
+            "entidade_faltante": "Relação de elicitação ou interesse com Stakeholder",
+            "justificativa": "O Requirements Stakeholder Carlos existe sem participar da relação fundante exigida pelo role, violando R7d."
+          },
+          "matches": {
+            "status": true,
+            "restriction": true,
+            "tipo_erro": false,
+            "entidade_faltante": false
+          }
+        }
+      ]
+    }
+  }
+}

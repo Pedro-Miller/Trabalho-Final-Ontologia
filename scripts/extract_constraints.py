@@ -5,58 +5,56 @@ e gera o catálogo completo das relações canônicas em data/restricoes_full.js
 import json
 from pathlib import Path
 
-ONTOLOGY_PATH = Path("data/ontologia/duarte2018reqon/ontology.json")
-OUTPUT_PATH = Path("data/restricoes.json")
-FULL_OUTPUT_PATH = Path("data/restricoes_full.json")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ONTOLOGY_PATH = REPO_ROOT / "data" / "ontologia" / "duarte2018reqon" / "ontology.json"
+STEREOTYPES_PATH = REPO_ROOT / "data" / "estereotipos_reqon.json"
+OUTPUT_PATH = REPO_ROOT / "data" / "restricoes.json"
+FULL_OUTPUT_PATH = REPO_ROOT / "data" / "restricoes_full.json"
 
-CANONICAL_IDS = {
-    "Requirement": "FoZ8SX6GAqACBBKj",
-    "Functional Requirement": "ACl8SX6GAqACBBKv",
-    "Non-functional Requirement": "EAM1aX6GAqACBBIl",
-    "Requirement Artifact": "c9Y8SX6GAqACBBIl",
-    "Requirement Document": "RMTtaX6GAqACBBQU",
-    "Requirements Engineer": "lf8daX6GAqACBBRs",
-    "Requirements Stakeholder": "4f0daX6GAqACBBRg",
-    "Stakeholder": "1lAuaX6GAqACBAuc",
-    "Program Specification": "hKa8SX6GAqACBBJh",
-    "Program": "G9M8SX6GAqACBBI3",
-    "Software Function Universal": "vct8SX6GAqACBBK9",
-}
+CANONICAL_PACKAGES = (
+    "/ReqON",
+    "/ReqON/UFO-C",
+    "/ReqON/UFO-A",
+    "/ReqON/UFO-B",
+    "/ReqON/RSRO",
+    "/ReqON/GORO",
+)
 
 KEY_RELATIONS = {
     "HKY9aX6GAqACBBUT": {
         "id_regra": "R1",
         "tipo": "cardinalidade_minima",
         "regra_nl": "Todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável.",
-        "formal": "responsible for: Requirement Document [0..*] -- Requirements Engineer [1..*] -> para cada Requirement Document, |Requirements Engineer| >= 1",
         "erro_alvo": ["omissao"],
     },
     "H1.daX6GAqACBBSb": {
         "id_regra": "R2",
         "tipo": "cardinalidade_minima",
-        "regra_nl": "Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder.",
-        "formal": "got from: Requirement [0..*] -- Requirements Stakeholder [1..*] -> para cada Requirement, |Requirements Stakeholder| >= 1",
+        "regra_nl": "Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder (relação derivada).",
         "erro_alvo": ["omissao"],
     },
     "HA9CSX6GAqACBBMS": {
         "id_regra": "R4",
         "tipo": "cardinalidade_exata",
         "regra_nl": "Todo Requirement Artifact deve descrever exatamente 1 Requirement (nem 0, nem 2 ou mais).",
-        "formal": "describes: Requirement Artifact [0..*] -- Requirement [1] -> para cada Requirement Artifact, |Requirement| == 1",
         "erro_alvo": ["omissao", "contradicao_cardinalidade"],
     },
     "WgDdaX6GAqACBBTD": {
         "id_regra": "R5",
         "tipo": "cardinalidade_minima",
-        "regra_nl": "Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado.",
-        "formal": "interested in: Requirements Stakeholder [1..*] -- Requirement Artifact [1..*] -> para cada Requirement Artifact, |Requirements Stakeholder| >= 1",
+        "regra_nl": (
+            "Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado, "
+            "e todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact."
+        ),
         "erro_alvo": ["omissao"],
     },
     "m9btaX6GAqACBBQd": {
         "id_regra": "R6",
         "tipo": "cardinalidade_minima_maxima",
-        "regra_nl": "Todo Requirement Document contém pelo menos 1 Requirement Artifact; e um Requirement Artifact pertence a no máximo 1 Requirement Document.",
-        "formal": "Requirement Artifact [1..*] -- Requirement Document [0..1]",
+        "regra_nl": (
+            "Todo Requirement Document contém pelo menos 1 Requirement Artifact; "
+            "e um Requirement Artifact pertence a no máximo 1 Requirement Document."
+        ),
         "erro_alvo": ["omissao", "contradicao_cardinalidade"],
     },
 }
@@ -70,7 +68,7 @@ def load_elements(data):
         if not isinstance(pkg, dict):
             return
         pname = pkg.get("name") or ""
-        full_path = f"{path}/{pname}"
+        full_path = f"{path}/{pname}" if pname else path
         for item in pkg.get("contents") or []:
             if not isinstance(item, dict):
                 continue
@@ -100,7 +98,55 @@ def collect_all(obj, target_type):
 
 
 def is_canonical_pkg(pkg):
-    return pkg in ("/ReqON", "/ReqON/UFO-C", "/ReqON/UFO-A", "/ReqON/UFO-B")
+    return pkg in CANONICAL_PACKAGES
+
+
+def format_relation_formal(rel_name, ends, is_derived=False, aggregation=None):
+    """Constrói dinamicamente a representação formal a partir das pontas lidas do JSON."""
+    parts = []
+    for e in ends:
+        card = e.get("cardinalidade") or "?"
+        parts.append(f"{e['classe']} [{card}]")
+    sig = f"{rel_name}: " + " -- ".join(parts)
+    notes = []
+    if is_derived:
+        notes.append("derived=True")
+    if aggregation and aggregation != "NONE":
+        notes.append(f"aggregation={aggregation}")
+    if notes:
+        sig += f" ({', '.join(notes)})"
+    return sig
+
+
+def validate_stereotypes(elements):
+    """Carrega e valida os IDs de data/estereotipos_reqon.json contra o ontology.json."""
+    if not STEREOTYPES_PATH.exists():
+        print(f"[AVISO] {STEREOTYPES_PATH} não encontrado.")
+        return {}
+
+    payload = json.loads(STEREOTYPES_PATH.read_text(encoding="utf-8"))
+    classes = payload.get("classes", {})
+    valid = 0
+    missing = []
+    mismatched_names = []
+    for cname, meta in classes.items():
+        cid = meta.get("id")
+        if cid not in elements:
+            missing.append((cname, cid))
+            continue
+        actual_name = elements[cid]["item"].get("name")
+        if actual_name != cname:
+            mismatched_names.append((cname, actual_name, cid))
+        valid += 1
+
+    print(
+        f"[OK] Estereótipos validados: {valid}/{len(classes)} classes encontradas em ontology.json"
+    )
+    if missing:
+        print(f"  [AVISO] Classes ausentes: {missing}")
+    if mismatched_names:
+        print(f"  [AVISO] Nomes divergentes: {mismatched_names}")
+    return classes
 
 
 def main():
@@ -110,6 +156,9 @@ def main():
     elements = load_elements(data)
     id2name = {iid: meta["item"].get("name") for iid, meta in elements.items()}
     id2pkg = {iid: meta["pkg"] for iid, meta in elements.items()}
+
+    # Validação ativa do mapeamento de estereótipos do artigo de referência
+    validate_stereotypes(elements)
 
     # Relações vindas APENAS de model.contents (evita duplicatas sem nome dos diagrams)
     rels_by_id = {
@@ -142,41 +191,57 @@ def main():
 
     regras = []
 
-    # --- R1, R2, R4, R5, R6 ---
+    # --- R1, R2, R4, R5, R6 (cardinalidades e metadados lidos dinamicamente do JSON) ---
     for rid, meta in KEY_RELATIONS.items():
         rel = rels_by_id.get(rid)
         if not rel:
             print(f"[AVISO] Relação {rid} ({meta['id_regra']}) não encontrada.")
             continue
         ends = []
+        aggs = []
         for p in rel.get("properties") or []:
             pt = p.get("propertyType") or {}
             tid = pt.get("id") if isinstance(pt, dict) else None
+            agg = p.get("aggregationKind") or "NONE"
+            if agg != "NONE":
+                aggs.append(agg)
             ends.append({
                 "papel": p.get("name") or "",
                 "cardinalidade": p.get("cardinality"),
+                "aggregation": agg,
                 "classe_id": tid,
                 "classe": id2name.get(tid, tid),
                 "pacote": id2pkg.get(tid, ""),
             })
         rel_name = rel.get("name") or f"(sem nome) {rid}"
+        is_derived = bool(rel.get("isDerived"))
+        aggregation = aggs[0] if aggs else "NONE"
         regras.append({
             "id": meta["id_regra"],
             "tipo": meta["tipo"],
             "relacao": rel_name,
             "relacao_id": rid,
+            "is_derived": is_derived,
+            "aggregation": aggregation,
             "regra_nl": meta["regra_nl"],
-            "formal": meta["formal"],
+            "formal": format_relation_formal(rel_name, ends, is_derived=is_derived, aggregation=aggregation),
             "erro_alvo": meta["erro_alvo"],
             "pontas": ends,
-            "fonte": "/ReqON",
+            "fonte": id2pkg.get(rel.get("id"), "/ReqON"),
         })
 
     # --- R3 e demais GeneralizationSets disjuntos/completos ---
     idx_extra = 0
+    seen_gs_ids = set()
     for gs in gsets:
-        gname = gs.get("name") or "(sem nome)"
+        gs_id = gs.get("id")
+        if gs_id in seen_gs_ids:
+            continue
+        seen_gs_ids.add(gs_id)
+
+        gname = (gs.get("name") or "(sem nome)").strip()
         filhos = []
+        seen_pairs = set()
 
         for ref in gs.get("generalizations") or []:
             gid = ref.get("id") if isinstance(ref, dict) else ref
@@ -190,7 +255,12 @@ def main():
             if isinstance(gen, dict):
                 gen = gen.get("id")
 
+            pair = (spec, gen)
+            if pair in seen_pairs:
+                continue
+
             if is_canonical_pkg(id2pkg.get(spec, "")) or is_canonical_pkg(id2pkg.get(gen, "")):
+                seen_pairs.add(pair)
                 filhos.append({
                     "especifica": id2name.get(spec, spec),
                     "especifica_id": spec,
@@ -222,8 +292,10 @@ def main():
                 else "{disjoint, incomplete}" if disjoint
                 else "{complete, overlapping}"
             )
+            # Evita duplicação quando o nome do GeneralizationSet já contém {disjoint, ...}
+            label = gname if conj in gname else f"{gname} ({conj})"
             regra_nl = (
-                f"GeneralizationSet {gname} ({conj}) sobre {', '.join(nomes_filhos)}: "
+                f"GeneralizationSet {label} sobre {', '.join(nomes_filhos)}: "
                 + ("uma instância não pode pertencer a mais de uma subclasse." if disjoint
                    else "toda instância do supertipo deve pertencer a uma das subclasses.")
             )
@@ -233,7 +305,7 @@ def main():
             "id": rid,
             "tipo": "disjuncao_completude",
             "relacao": gname,
-            "relacao_id": gs.get("id"),
+            "relacao_id": gs_id,
             "regra_nl": regra_nl,
             "formal": f"disjoint={disjoint}; complete={complete}; filhos={nomes_filhos}",
             "erro_alvo": erro_alvo,
@@ -244,13 +316,6 @@ def main():
         })
 
     # --- R7a–R7e: bloco de invariantes estruturais UFO ---
-    # Carrega estereótipos das classes-âncora (extraídos de Duarte et al., 2018)
-    estereotipos_path = Path("data/estereotipos_reqon.json")
-    estereotipos = {}
-    if estereotipos_path.exists():
-        with open(estereotipos_path, encoding="utf-8") as ef:
-            estereotipos = json.load(ef).get("classes", {})
-
     bloco_r7 = [
         {
             "id": "R7a",
@@ -309,20 +374,21 @@ def main():
         {
             "id": "R7d",
             "tipo": "estrutural_ufo",
-            "relacao": "Invariante de anti-rigidez relacional: role depende de relação",
+            "relacao": "Invariante de anti-rigidez relacional: role depende de relação fundante",
             "relacao_id": None,
             "regra_nl": (
                 "Um «role» existe apenas em uma condição relacional: uma instância de um «role» "
-                "deve participar da relação que o fundamenta (ex.: 'Requirements Stakeholder' "
-                "só existe em relação a 'Stakeholder' via 'got from'/'interested in'; "
-                "'Requirements Engineer' só existe em relação a 'Stakeholder' e 'Requirement Document'). "
-                "Afirmar existência de um role sem a relação fundante viola R7d."
+                "especializa um supertipo rígido (ex.: 'Stakeholder') e deve participar da relação "
+                "que o fundamenta (ex.: 'Requirements Stakeholder' depende de participação em "
+                "'got from', 'interested in' ou 'inheres in' com 'Stakeholder Intention'/'Stakeholder Belief'; "
+                "'Requirements Engineer' depende de 'responsible for' com 'Requirement Document'). "
+                "Afirmar a existência de uma instância de «role» sem qualquer relação fundante viola R7d."
             ),
             "formal": "∀ x: role(x) → ∃ r: fundamenta(r, x)",
             "erro_alvo": ["contradicao_estrutural", "omissao"],
             "exemplo_violacao": (
-                "'Requirements Stakeholder' existe sem que haja vínculo com 'Stakeholder' "
-                "ou sem 'interested in' — viola R7d."
+                "Afirmar que um 'Requirements Stakeholder' existe sem participar de 'got from', "
+                "'interested in' ou de intenções/crenças elicitadas — viola R7d."
             ),
             "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)",
         },
@@ -355,7 +421,6 @@ def main():
         rid = r["id"][1:]
         if rid.isdigit():
             return (int(rid), "")
-        # Para IDs tipo "7a", "7b"
         if len(rid) >= 2 and rid[:-1].isdigit():
             return (int(rid[:-1]), rid[-1])
         return (999, rid)
@@ -366,8 +431,9 @@ def main():
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(regras, f, ensure_ascii=False, indent=2)
 
-    # --- Catálogo completo das relações do pacote canônico ---
+    # --- Catálogo completo das relações do pacote canônico (+ subpacotes UFO/RSRO/GORO) ---
     full = []
+    truncated = []
     for rid, rel in rels_by_id.items():
         ends = []
         for p in rel.get("properties") or []:
@@ -378,16 +444,22 @@ def main():
             ends.append({
                 "papel": p.get("name") or "",
                 "cardinalidade": p.get("cardinality"),
+                "aggregation": p.get("aggregationKind") or "NONE",
                 "classe_id": tid,
                 "classe": id2name.get(tid, tid),
                 "pacote": id2pkg.get(tid, ""),
             })
         if ends:
-            full.append({
+            entry = {
                 "relacao": rel.get("name") or f"(sem nome) {rid}",
                 "relacao_id": rid,
+                "is_derived": bool(rel.get("isDerived")),
+                "pacote": id2pkg.get(rid, ""),
                 "pontas": ends,
-            })
+            }
+            full.append(entry)
+            if len(ends) != 2:
+                truncated.append((entry["relacao"], rid, len(ends)))
 
     with open(FULL_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(full, f, ensure_ascii=False, indent=2)
@@ -396,6 +468,10 @@ def main():
     for r in regras:
         print(f"  - {r['id']}: [{r['tipo']}] {r['relacao']}")
     print(f"[OK] {len(full)} relações do pacote canônico -> {FULL_OUTPUT_PATH}")
+    if truncated:
+        print(f"[AVISO] Relações com != 2 pontas: {truncated}")
+    else:
+        print("[OK] Todas as relações canônicas possuem exatamente 2 pontas.")
 
 
 if __name__ == "__main__":

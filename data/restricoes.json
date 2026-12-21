@@ -4,8 +4,10 @@
     "tipo": "cardinalidade_minima",
     "relacao": "responsible for",
     "relacao_id": "HKY9aX6GAqACBBUT",
+    "is_derived": false,
+    "aggregation": "NONE",
     "regra_nl": "Todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável.",
-    "formal": "responsible for: Requirement Document [0..*] -- Requirements Engineer [1..*] -> para cada Requirement Document, |Requirements Engineer| >= 1",
+    "formal": "responsible for: Requirements Engineer [1..*] -- Requirement Document [0..*]",
     "erro_alvo": [
       "omissao"
     ],
@@ -13,6 +15,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "lf8daX6GAqACBBRs",
         "classe": "Requirements Engineer",
         "pacote": "/ReqON"
@@ -20,6 +23,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "RMTtaX6GAqACBBQU",
         "classe": "Requirement Document",
         "pacote": "/ReqON"
@@ -32,8 +36,10 @@
     "tipo": "cardinalidade_minima",
     "relacao": "got from",
     "relacao_id": "H1.daX6GAqACBBSb",
-    "regra_nl": "Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder.",
-    "formal": "got from: Requirement [0..*] -- Requirements Stakeholder [1..*] -> para cada Requirement, |Requirements Stakeholder| >= 1",
+    "is_derived": true,
+    "aggregation": "NONE",
+    "regra_nl": "Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder (relação derivada).",
+    "formal": "got from: Requirement [0..*] -- Requirements Stakeholder [1..*] (derived=True)",
     "erro_alvo": [
       "omissao"
     ],
@@ -41,6 +47,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "FoZ8SX6GAqACBBKj",
         "classe": "Requirement",
         "pacote": "/ReqON"
@@ -48,6 +55,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -90,8 +98,10 @@
     "tipo": "cardinalidade_exata",
     "relacao": "describes",
     "relacao_id": "HA9CSX6GAqACBBMS",
+    "is_derived": false,
+    "aggregation": "NONE",
     "regra_nl": "Todo Requirement Artifact deve descrever exatamente 1 Requirement (nem 0, nem 2 ou mais).",
-    "formal": "describes: Requirement Artifact [0..*] -- Requirement [1] -> para cada Requirement Artifact, |Requirement| == 1",
+    "formal": "describes: Requirement Artifact [0..*] -- Requirement [1]",
     "erro_alvo": [
       "omissao",
       "contradicao_cardinalidade"
@@ -100,6 +110,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -107,6 +118,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "FoZ8SX6GAqACBBKj",
         "classe": "Requirement",
         "pacote": "/ReqON"
@@ -119,8 +131,10 @@
     "tipo": "cardinalidade_minima",
     "relacao": "interested in",
     "relacao_id": "WgDdaX6GAqACBBTD",
-    "regra_nl": "Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado.",
-    "formal": "interested in: Requirements Stakeholder [1..*] -- Requirement Artifact [1..*] -> para cada Requirement Artifact, |Requirements Stakeholder| >= 1",
+    "is_derived": false,
+    "aggregation": "NONE",
+    "regra_nl": "Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado, e todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact.",
+    "formal": "interested in: Requirements Stakeholder [1..*] -- Requirement Artifact [1..*]",
     "erro_alvo": [
       "omissao"
     ],
@@ -128,6 +142,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -135,6 +150,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -147,8 +163,10 @@
     "tipo": "cardinalidade_minima_maxima",
     "relacao": "(sem nome) m9btaX6GAqACBBQd",
     "relacao_id": "m9btaX6GAqACBBQd",
+    "is_derived": false,
+    "aggregation": "SHARED",
     "regra_nl": "Todo Requirement Document contém pelo menos 1 Requirement Artifact; e um Requirement Artifact pertence a no máximo 1 Requirement Document.",
-    "formal": "Requirement Artifact [1..*] -- Requirement Document [0..1]",
+    "formal": "(sem nome) m9btaX6GAqACBBQd: Requirement Artifact [1..*] -- Requirement Document [0..1] (aggregation=SHARED)",
     "erro_alvo": [
       "omissao",
       "contradicao_cardinalidade"
@@ -157,6 +175,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -164,6 +183,7 @@
       {
         "papel": "",
         "cardinalidade": "0..1",
+        "aggregation": "SHARED",
         "classe_id": "RMTtaX6GAqACBBQU",
         "classe": "Requirement Document",
         "pacote": "/ReqON"
@@ -213,15 +233,15 @@
   {
     "id": "R7d",
     "tipo": "estrutural_ufo",
-    "relacao": "Invariante de anti-rigidez relacional: role depende de relação",
+    "relacao": "Invariante de anti-rigidez relacional: role depende de relação fundante",
     "relacao_id": null,
-    "regra_nl": "Um «role» existe apenas em uma condição relacional: uma instância de um «role» deve participar da relação que o fundamenta (ex.: 'Requirements Stakeholder' só existe em relação a 'Stakeholder' via 'got from'/'interested in'; 'Requirements Engineer' só existe em relação a 'Stakeholder' e 'Requirement Document'). Afirmar existência de um role sem a relação fundante viola R7d.",
+    "regra_nl": "Um «role» existe apenas em uma condição relacional: uma instância de um «role» especializa um supertipo rígido (ex.: 'Stakeholder') e deve participar da relação que o fundamenta (ex.: 'Requirements Stakeholder' depende de participação em 'got from', 'interested in' ou 'inheres in' com 'Stakeholder Intention'/'Stakeholder Belief'; 'Requirements Engineer' depende de 'responsible for' com 'Requirement Document'). Afirmar a existência de uma instância de «role» sem qualquer relação fundante viola R7d.",
     "formal": "∀ x: role(x) → ∃ r: fundamenta(r, x)",
     "erro_alvo": [
       "contradicao_estrutural",
       "omissao"
     ],
-    "exemplo_violacao": "'Requirements Stakeholder' existe sem que haja vínculo com 'Stakeholder' ou sem 'interested in' — viola R7d.",
+    "exemplo_violacao": "Afirmar que um 'Requirements Stakeholder' existe sem participar de 'got from', 'interested in' ou de intenções/crenças elicitadas — viola R7d.",
     "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)"
   },
   {
@@ -243,7 +263,7 @@
     "tipo": "disjuncao_completude",
     "relacao": ":nature {disjoint, incomplete}",
     "relacao_id": "_X.taX6GAqACBBPh",
-    "regra_nl": "GeneralizationSet :nature {disjoint, incomplete} ({disjoint, incomplete}) sobre Information Item, Software Item, Document: uma instância não pode pertencer a mais de uma subclasse.",
+    "regra_nl": "GeneralizationSet :nature {disjoint, incomplete} sobre Information Item, Software Item, Document: uma instância não pode pertencer a mais de uma subclasse.",
     "formal": "disjoint=True; complete=False; filhos=['Information Item', 'Software Item', 'Document']",
     "erro_alvo": [
       "contradicao_disjuncao"

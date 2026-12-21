@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executa a auditoria automática: 15 histórias × 2 condições = 30 chamadas ao Gemini.
+"""Executa a auditoria automática: histórias × 2 condições (baseline e augmented) via Gemini.
 
 Uso:
     python3 scripts/run_audit.py           # roda tudo (resume automático)
@@ -18,25 +18,48 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS_DIR.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from build_restrictions_block import build_restrictions_block  # noqa: E402
+
 # --- Configuração ---
-ENV_PATH = Path(".env")
-STORIES_PATH = Path("data/user_stories.json")
-RESTRICTIONS_PATH = Path("data/restricoes.json")
-PROMPT_BASELINE = Path("prompts/baseline.txt")
-PROMPT_AUGMENTED = Path("prompts/augmented.txt")
-RESULTS_PATH = Path("data/results/results_raw.json")
+ENV_PATH = REPO_ROOT / ".env"
+STORIES_PATH = REPO_ROOT / "data" / "user_stories.json"
+RESTRICTIONS_PATH = REPO_ROOT / "data" / "restricoes.json"
+PROMPT_BASELINE = REPO_ROOT / "prompts" / "baseline.txt"
+PROMPT_AUGMENTED = REPO_ROOT / "prompts" / "augmented.txt"
+RESULTS_PATH = REPO_ROOT / "data" / "results" / "results_raw.json"
 
 DELAY_BETWEEN_CALLS = 4.5  # segundos (free tier ~15 RPM)
-MAX_RETRIES = 4
+MAX_RETRIES = 4  # 1 tentativa inicial + até 4 retries = máx. 5 tentativas por chamada
 BACKOFF_SECONDS = [2, 5, 10, 20]
 HTTP_TIMEOUT = 60  # segundos
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
+REQUIRED_KEYS = (
+    "status",
+    "tipo_erro",
+    "restricao_violada",
+    "entidade_faltante",
+    "justificativa",
+)
+VALID_STATUS = {"valido", "violacao"}
+VALID_TIPO_ERRO = {"nenhum", "omissao", "contradicao"}
+VALID_RULES = {
+    "R1", "R2", "R3", "R4", "R5", "R6",
+    "R7a", "R7b", "R7c", "R7d", "R7e", "R8",
+}
+
 
 def load_env(path: Path) -> None:
     if not path.exists():
-        raise SystemExit(f"[ERRO] {path} não encontrado. Crie o .env com GEMINI_API_KEY e GEMINI_MODEL.")
+        raise SystemExit(
+            f"[ERRO] {path} não encontrado. Crie o .env com GEMINI_API_KEY e GEMINI_MODEL."
+        )
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -47,19 +70,8 @@ def load_env(path: Path) -> None:
             os.environ[k] = v
 
 
-def build_restrictions_block(regras: list) -> str:
-    linhas = []
-    for r in regras:
-        linha = f"{r['id']}: {(r.get('regra_nl') or '').strip()}"
-        exemplo = r.get("exemplo_violacao")
-        if exemplo:
-            linha += f" Exemplo de violação: {exemplo}"
-        linhas.append(linha)
-    return "\n".join(linhas)
-
-
 def call_gemini(prompt: str, model: str, api_key: str) -> dict:
-    url = f"{API_BASE}/{model}:generateContent?key={api_key}"
+    url = f"{API_BASE}/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -69,7 +81,13 @@ def call_gemini(prompt: str, model: str, api_key: str) -> dict:
     }
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
-        url, data=data, headers={"Content-Type": "application/json"}, method="POST"
+        url,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
     )
     with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -78,7 +96,6 @@ def call_gemini(prompt: str, model: str, api_key: str) -> dict:
 def extract_text(response: dict) -> str:
     try:
         parts = response["candidates"][0]["content"]["parts"]
-        # Pega todos os parts e concatena os textos
         return "".join(p.get("text", "") for p in parts if isinstance(p, dict))
     except (KeyError, IndexError, TypeError):
         return ""
@@ -106,13 +123,55 @@ def parse_json_robust(text: str):
     return False, None
 
 
+def validate_audit_schema(parsed, condition: str = "augmented"):
+    """Valida chaves obrigatórias e enums do JSON retornado pela LLM."""
+    errors = []
+    if not isinstance(parsed, dict):
+        return False, ["resposta JSON não é um objeto"]
+
+    for key in REQUIRED_KEYS:
+        if key not in parsed:
+            errors.append(f"chave obrigatória ausente: {key}")
+
+    status = parsed.get("status")
+    if status not in VALID_STATUS:
+        errors.append(f"status inválido: {status!r}")
+
+    tipo_erro = parsed.get("tipo_erro")
+    if tipo_erro not in VALID_TIPO_ERRO:
+        errors.append(f"tipo_erro inválido: {tipo_erro!r}")
+
+    restr = parsed.get("restricao_violada")
+    if condition == "baseline":
+        if restr is not None:
+            errors.append(f"baseline deve retornar restricao_violada=null (recebeu {restr!r})")
+    else:
+        if restr is not None and restr not in VALID_RULES:
+            errors.append(f"restricao_violada inválida: {restr!r}")
+
+    if "entidade_faltante" in parsed and parsed["entidade_faltante"] is not None:
+        if not isinstance(parsed["entidade_faltante"], str):
+            errors.append("entidade_faltante deve ser string ou null")
+
+    if "justificativa" in parsed and not isinstance(parsed["justificativa"], str):
+        errors.append("justificativa deve ser string")
+
+    return len(errors) == 0, errors
+
+
 def load_results() -> list:
     if not RESULTS_PATH.exists():
         return []
     try:
-        return json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return []
+        data = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(
+            f"[ERRO] {RESULTS_PATH} está corrompido ({exc}). "
+            "Corrija ou faça backup do arquivo antes de rodar novamente para evitar perda de dados."
+        ) from exc
+    if not isinstance(data, list):
+        raise SystemExit(f"[ERRO] {RESULTS_PATH} deveria conter uma lista JSON.")
+    return data
 
 
 def save_results(entries: list) -> None:
@@ -140,93 +199,121 @@ def run():
     all_entries = load_results()
     seen = {(e.get("story_id"), e.get("condition")) for e in all_entries}
 
-    total_calls = 0
+    pending = []
     for h in historias:
+        for condition, tpl in [("baseline", prompt_baseline), ("augmented", prompt_augmented_tpl)]:
+            if (h["id"], condition) in seen:
+                print(f"[SKIP] {h['id']} / {condition} já existe.")
+                continue
+            pending.append((h, condition, tpl))
+
+    if limit is not None:
+        pending = pending[:limit]
+
+    for idx, (h, condition, tpl) in enumerate(pending):
         sid = h["id"]
         story = h["story"]
-        for condition, tpl in [("baseline", prompt_baseline), ("augmented", prompt_augmented_tpl)]:
-            key = (sid, condition)
-            if key in seen:
-                print(f"[SKIP] {sid} / {condition} já existe.")
-                continue
-            if limit is not None and total_calls >= limit:
-                print(f"[LIMIT] atingido ({limit} chamadas nesta execução). Pare.")
-                _summary(all_entries)
-                return
+        prompt = tpl.replace("{story}", story).replace("{restrictions_block}", restrictions_block)
+        print(f"[CALL {idx + 1}/{len(pending)}] {sid} / {condition} ...")
 
-            prompt = tpl.replace("{story}", story).replace("{restrictions_block}", restrictions_block)
-            print(f"[CALL] {sid} / {condition} ...")
-            total_calls += 1
-
-            attempt = 0
-            response = None
-            error = None
-            while attempt <= MAX_RETRIES:
-                try:
-                    response = call_gemini(prompt, model, api_key)
-                    error = None
-                    break
-                except urllib.error.HTTPError as e:
-                    code = e.code
-                    body = e.read().decode("utf-8", errors="replace")[:300]
-                    if code in (503, 429, 500):
-                        wait = BACKOFF_SECONDS[min(attempt, len(BACKOFF_SECONDS) - 1)]
-                        print(f"  [RETRY {attempt+1}] HTTP {code}, aguardando {wait}s ...")
-                        time.sleep(wait)
-                        attempt += 1
-                        error = f"HTTP {code}: {body}"
-                        continue
-                    error = f"HTTP {code}: {body}"
-                    break
-                except (urllib.error.URLError, TimeoutError, OSError) as e:
+        attempt = 0
+        response = None
+        error = None
+        t0 = time.monotonic()
+        while attempt <= MAX_RETRIES:
+            try:
+                response = call_gemini(prompt, model, api_key)
+                error = None
+                break
+            except urllib.error.HTTPError as e:
+                code = e.code
+                body = e.read().decode("utf-8", errors="replace")[:300]
+                if code in (503, 429, 500) and attempt < MAX_RETRIES:
                     wait = BACKOFF_SECONDS[min(attempt, len(BACKOFF_SECONDS) - 1)]
-                    print(f"  [RETRY {attempt+1}] erro de rede ({e}), aguardando {wait}s ...")
+                    print(f"  [RETRY {attempt + 1}/{MAX_RETRIES}] HTTP {code}, aguardando {wait}s ...")
+                    time.sleep(wait)
+                    attempt += 1
+                    error = f"HTTP {code}: {body}"
+                    continue
+                error = f"HTTP {code}: {body}"
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                if attempt < MAX_RETRIES:
+                    wait = BACKOFF_SECONDS[min(attempt, len(BACKOFF_SECONDS) - 1)]
+                    print(f"  [RETRY {attempt + 1}/{MAX_RETRIES}] erro de rede ({e}), aguardando {wait}s ...")
                     time.sleep(wait)
                     attempt += 1
                     error = str(e)
                     continue
+                error = str(e)
+                break
 
-            if response is None:
-                entry = {
-                    "story_id": sid,
-                    "condition": condition,
-                    "model": model,
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
-                    "story": story,
-                    "ground_truth": h["ground_truth"],
-                    "raw_response": None,
-                    "parsed": None,
-                    "parse_ok": False,
-                    "tokens": None,
-                    "error": error,
-                }
-            else:
-                text = extract_text(response)
-                ok, parsed = parse_json_robust(text)
-                usage = response.get("usageMetadata") or {}
-                entry = {
-                    "story_id": sid,
-                    "condition": condition,
-                    "model": model,
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
-                    "story": story,
-                    "ground_truth": h["ground_truth"],
-                    "raw_response": text,
-                    "parsed": parsed if ok else None,
-                    "parse_ok": ok,
-                    "tokens": {
-                        "prompt": usage.get("promptTokenCount"),
-                        "candidates": usage.get("candidatesTokenCount"),
-                        "total": usage.get("totalTokenCount"),
-                    },
-                    "error": None,
-                }
+        latency_ms = round((time.monotonic() - t0) * 1000)
+        attempts_used = attempt + 1
 
-            all_entries.append(entry)
-            seen.add(key)
-            save_results(all_entries)
-            print(f"  [OK] parse_ok={entry['parse_ok']} tokens={entry['tokens']}")
+        if response is None:
+            entry = {
+                "story_id": sid,
+                "condition": condition,
+                "model": model,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "story": story,
+                "ground_truth": h["ground_truth"],
+                "raw_response": None,
+                "parsed": None,
+                "parse_ok": False,
+                "schema_ok": False,
+                "schema_errors": ["sem resposta da API"],
+                "tokens": None,
+                "attempts": attempts_used,
+                "latency_ms": latency_ms,
+                "error": error,
+            }
+        else:
+            text = extract_text(response)
+            ok, parsed = parse_json_robust(text)
+            schema_ok, schema_errors = (
+                validate_audit_schema(parsed, condition=condition)
+                if ok
+                else (False, ["falha no parsing JSON"])
+            )
+            usage = response.get("usageMetadata") or {}
+            tokens = {
+                "prompt": usage.get("promptTokenCount"),
+                "candidates": usage.get("candidatesTokenCount"),
+                "total": usage.get("totalTokenCount"),
+            }
+            if usage.get("thoughtsTokenCount") is not None:
+                tokens["thoughts"] = usage.get("thoughtsTokenCount")
 
+            entry = {
+                "story_id": sid,
+                "condition": condition,
+                "model": model,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "story": story,
+                "ground_truth": h["ground_truth"],
+                "raw_response": text,
+                "parsed": parsed if ok else None,
+                "parse_ok": ok,
+                "schema_ok": schema_ok,
+                "schema_errors": schema_errors,
+                "tokens": tokens,
+                "attempts": attempts_used,
+                "latency_ms": latency_ms,
+                "error": None,
+            }
+
+        all_entries.append(entry)
+        seen.add((sid, condition))
+        save_results(all_entries)
+        print(
+            f"  [OK] parse_ok={entry['parse_ok']} schema_ok={entry['schema_ok']} "
+            f"attempts={entry['attempts']} latency_ms={entry['latency_ms']} tokens={entry['tokens']}"
+        )
+
+        # Não aguarda após a última chamada
+        if idx < len(pending) - 1:
             time.sleep(DELAY_BETWEEN_CALLS)
 
     _summary(all_entries)
@@ -236,9 +323,11 @@ def _summary(entries: list) -> None:
     print("\n" + "=" * 60)
     print(f"Total em {RESULTS_PATH}: {len(entries)}")
     ok = sum(1 for e in entries if e.get("parse_ok"))
+    schema_ok = sum(1 for e in entries if e.get("schema_ok", e.get("parse_ok")))
     err = sum(1 for e in entries if e.get("error"))
-    print(f"  parse_ok=True: {ok}")
-    print(f"  com erro:      {err}")
+    print(f"  parse_ok=True:  {ok}")
+    print(f"  schema_ok=True: {schema_ok}")
+    print(f"  com erro:       {err}")
     print("=" * 60)
 
 

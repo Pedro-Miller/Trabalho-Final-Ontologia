@@ -5,8 +5,8 @@ Considere ESTRITAMENTE as restrições ontológicas abaixo, extraídas do modelo
 {restrictions_block}
 
 Definições operacionais:
-- "omissao": falta uma entidade, participante ou vínculo obrigatório exigido por uma restrição de cardinalidade mínima (R1, R2, R4, R5, R6) ou por uma condição relacional de role (R7d).
-- "contradicao": a história afirma algo logicamente incompatível com o modelo — cardinalidade errada (excesso: 2+ onde deveria ser exatamente 1; ou 0 onde deveria ser ≥1), disjunção violada (R3, R8, R7e), ou hierarquia/rigidez inválida (R7a, R7b, R7c).
+- "omissao": falta uma entidade, participante ou vínculo obrigatório exigido por uma restrição de cardinalidade mínima (R1, R2, R4, R5, R6) ou omissão implícita de uma relação fundante de role (R7d).
+- "contradicao": a história afirma algo logicamente incompatível com o modelo — cardinalidade errada (excesso: 2+ onde deveria ser exatamente 1; ou 0 onde deveria ser ≥1), disjunção violada (R3, R8, R7e), hierarquia/rigidez inválida (R7a, R7b, R7c), ou afirmação explícita de que um role existe sem nenhuma relação fundante (R7d).
 - Se a história violar mais de uma restrição, cite a MAIS ESPECÍFICA (menor ID numérico ou a restrição de disjunção sobre a de cardinalidade) e justifique brevemente por que as demais não foram escolhidas.
 - Note que R3 e R8 podem se sobrepor em alguns casos (disjunção via partição mereológica e via partição de natureza). Se a história violar ambas transitivamente, prefira a restrição cuja partição é mencionada explicitamente na história (Simple/Composite → R3; Information Item/Software Item/Document → R8).
 - Em caso de dúvida sobre a ausência de algo, considere que a menção explícita na história é necessária para satisfazer a restrição (não presuma participantes não citados).
@@ -27,6 +27,6 @@ Exemplo de resposta com violação por omissão:
 {"status":"violacao","tipo_erro":"omissao","restricao_violada":"R1","entidade_faltante":"Requirements Engineer","justificativa":"O Requirement Document é descrito sem Requirements Engineer responsável, violando R1 (responsible for exige ≥1 Requirements Engineer)."}
 
 Exemplo de resposta com violação por contradição:
-{"status":"violacao","tipo_erro":"contradicao","restricao_violada":"R4","entidade_faltante":null,"justificativa":"O Requirement Artifact descreve 2 Requirements (RQ-09a e RQ-09b), mas R4 (describes) exige exatamente 1 Requirement."}
+{"status":"violacao","tipo_erro":"contradicao","restricao_violada":"R4","entidade_faltante":null,"justificativa":"O Requirement Artifact descreve 2 Requirements (RQ-X1 e RQ-X2), mas R4 (describes) exige exatamente 1 Requirement."}
 
 User story: {story}

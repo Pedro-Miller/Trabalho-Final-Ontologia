@@ -15,7 +15,7 @@ Critérios:
 - "valido": a história menciona os participantes e relações de forma completa e coerente.
 - "omissao": falta um participante, entidade ou vínculo normalmente esperado.
 - "contradicao": a história afirma algo logicamente incompatível (ex.: uma entidade sendo duas coisas mutuamente exclusivas, quantidade errada em relação ao descrito).
-- Em caso de dúvida, seja conservador e marque "valido" apenas se a história estiver claramente completa.
+- Marque "valido" quando a história apresentar participantes e relações de forma coerente sem omissões nem contradições evidentes; marque "violacao" quando faltar participante/vínculo essencial ou houver incompatibilidade lógica.
 
 Exemplo de resposta válida:
 {"status":"valido","tipo_erro":"nenhum","restricao_violada":null,"entidade_faltante":null,"justificativa":"A história apresenta os participantes e relações de forma completa e coerente."}
