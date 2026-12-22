@@ -1,0 +1,1076 @@
+{
+  "A": {
+    "balanced_status_accuracy": 0.6562,
+    "entity_on_omissions": {
+      "correct": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "n": 24,
+    "tokens": {
+      "prompt_total": 7088,
+      "candidates_total": 2014,
+      "total": 9102,
+      "mean_per_call": 379.25,
+      "missing_usage": 0
+    },
+    "status_accuracy": {
+      "correct": 14,
+      "total": 24,
+      "rate": 0.5833
+    },
+    "restriction_identification_rate": null,
+    "strict_accuracy": null,
+    "tipo_erro_accuracy": {
+      "correct": 13,
+      "total": 24,
+      "rate": 0.5417
+    },
+    "entidade_faltante_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083
+    },
+    "confusion_matrix": {
+      "valido/valido": 7,
+      "valido/violacao": 1,
+      "violacao/valido": 9,
+      "violacao/violacao": 7
+    },
+    "by_category": {
+      "valida": {
+        "n": 8,
+        "status_correct": 7,
+        "status_accuracy": 0.875,
+        "restriction_correct": null,
+        "restriction_total": null,
+        "restriction_accuracy": null
+      },
+      "omissao": {
+        "n": 5,
+        "status_correct": 0,
+        "status_accuracy": 0.0,
+        "restriction_correct": null,
+        "restriction_total": null,
+        "restriction_accuracy": null
+      },
+      "contradicao": {
+        "n": 6,
+        "status_correct": 3,
+        "status_accuracy": 0.5,
+        "restriction_correct": null,
+        "restriction_total": null,
+        "restriction_accuracy": null
+      },
+      "estrutural_ufo": {
+        "n": 5,
+        "status_correct": 4,
+        "status_accuracy": 0.8,
+        "restriction_correct": null,
+        "restriction_total": null,
+        "restriction_accuracy": null
+      }
+    },
+    "divergences": [
+      {
+        "story_id": "US-05",
+        "categoria": "omissao",
+        "story": "O Requirement Document DR-05 contém o Requirement Artifact RA-05. O RA-05 descreve exatamente 1 Requirement RQ-05. O RQ-05 foi obtido do Requirements Stakeholder Maria. O Requirements Stakeholder Maria demonstra interesse pelo Requirement Artifact RA-05.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirements Engineer"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "Todos os vínculos obrigatórios e informações necessárias estão presentes e consistentes no texto."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-06",
+        "categoria": "omissao",
+        "story": "O Requirements Engineer João é responsável pelo Requirement Document DR-06. O DR-06 contém o Requirement Artifact RA-06. O RA-06 descreve exatamente 1 Requirement RQ-06. O Requirements Stakeholder Beatriz demonstra interesse pelo Requirement Artifact RA-06.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R2",
+          "entidade_faltante": "Requirements Stakeholder"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "O texto apresenta todos os vínculos obrigatórios e participantes sem contradições ou omissões relevantes para a engenharia de requisitos descrita."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-07",
+        "categoria": "omissao",
+        "story": "O Requirements Engineer Lucas é responsável pelo Requirement Document DR-07. O DR-07 contém o Requirement Artifact RA-07. O RA-07 descreve exatamente 1 Requirement RQ-07. O RQ-07 foi obtido do Requirements Stakeholder Ricardo.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R5",
+          "entidade_faltante": "Requirements Stakeholder"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "A história descreve corretamente os vínculos e participantes obrigatórios sem omissões ou contradições."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-08",
+        "categoria": "omissao",
+        "story": "A Requirements Engineer Ana é responsável pelo Requirement Document DR-08. O texto não informa o conteúdo de DR-08.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R6",
+          "entidade_faltante": "Requirement Artifact"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "O texto apresenta um vínculo válido entre a Requirements Engineer (Ana) e o Requirement Document (DR-08), com todos os participantes obrigatórios presentes."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-09",
+        "categoria": "contradicao",
+        "story": "O Requirements Engineer Bruno é responsável pelo Requirement Document DR-09, que contém o Requirement Artifact RA-09. O Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b. Ambos os Requirements foram obtidos do Requirements Stakeholder Carla, que demonstra interesse pelo Requirement Artifact RA-09.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R4",
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "Todos os vínculos obrigatórios e informações necessárias estão presentes no texto da história, sem omissões ou contradições."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-11",
+        "categoria": "contradicao",
+        "story": "A Requirements Engineer Eva é responsável pelos Requirement Documents DR-11a e DR-11b. O Requirement Artifact RA-11 descreve exatamente 1 Requirement RQ-11 e está contido simultaneamente em DR-11a e em DR-11b. O Requirement RQ-11 foi obtido do Requirements Stakeholder Fernanda, que também demonstra interesse pelo Requirement Artifact RA-11.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R6",
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "O artefato RA-11 descreve exatamente um requisito RQ-11 e está contido em DR-11a e DR-11b, sem omissões ou contradições nos vínculos."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-15",
+        "categoria": "estrutural_ufo",
+        "story": "Em um modelo proposto, Revisor é um role que pode ser exercido independentemente de qualquer relação, passada ou presente.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R7d",
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "O texto define o Revisor como um papel que pode ser exercido independentemente de relações, não havendo obrigatoriedade de vínculos que caracterizem omissão ou contradição."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-18",
+        "categoria": "omissao",
+        "story": "A engenheira de requisitos Marina é responsável pelo Requirement Document DR-18, que contém o Requirement Artifact RA-18 descrevendo exatamente 1 Requirement RQ-18, obtido do Requirements Stakeholder Rafael. Rafael demonstra interesse em RA-18. Há também o Requirements Stakeholder Helena registrado no projeto, mas não há menção de interesse de Helena em nenhum Requirement Artifact.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R5",
+          "entidade_faltante": "Requirement Artifact"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "A história descreve corretamente os vínculos e participantes obrigatórios sem contradições ou omissões de entidades essenciais."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-20",
+        "categoria": "contradicao",
+        "story": "O Requirement Artifact A-20 não descreve nenhum Requirement. A Requirements Stakeholder Rosa declara interesse em A-20.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R4",
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": null,
+          "entidade_faltante": "Requirement",
+          "justificativa": "O Requirement Artifact A-20 não descreve nenhum Requirement, violando o vínculo obrigatório com pelo menos um requisito."
+        },
+        "matches": {
+          "status": true,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-21",
+        "categoria": "valida",
+        "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": null,
+          "entidade_faltante": "Requirement Document",
+          "justificativa": "O artefato de requisito A-21 não pertence a nenhum documento de requisito, violando o vínculo obrigatório com um Requirement Document."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-23",
+        "categoria": "contradicao",
+        "story": "O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R5",
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "A declaração de que o stakeholder não tem interesse em nenhum artefato não viola nenhuma restrição formal de engenharia de requisitos, sendo apenas uma afirmação de desinteresse sem contradição lógica ou omissão de vínculo obrigatório."
+        },
+        "matches": {
+          "status": false,
+          "restriction": null,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      }
+    ]
+  },
+  "B": {
+    "balanced_status_accuracy": 0.5625,
+    "entity_on_omissions": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "n": 24,
+    "tokens": {
+      "prompt_total": 19160,
+      "candidates_total": 2524,
+      "total": 21684,
+      "mean_per_call": 903.5,
+      "missing_usage": 0
+    },
+    "status_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083
+    },
+    "restriction_identification_rate": {
+      "correct": 16,
+      "total": 16,
+      "rate": 1.0,
+      "note": "Aceita os IDs alternativos do gabarito."
+    },
+    "strict_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083,
+      "definition": "status == gt.status E restricao_violada compatível com ground truth (inclui null em válidas)."
+    },
+    "tipo_erro_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083
+    },
+    "entidade_faltante_accuracy": {
+      "correct": 20,
+      "total": 24,
+      "rate": 0.8333
+    },
+    "confusion_matrix": {
+      "valido/valido": 1,
+      "valido/violacao": 7,
+      "violacao/valido": 0,
+      "violacao/violacao": 16
+    },
+    "by_category": {
+      "valida": {
+        "n": 8,
+        "status_correct": 1,
+        "status_accuracy": 0.125,
+        "restriction_correct": 0,
+        "restriction_total": 0,
+        "restriction_accuracy": null
+      },
+      "omissao": {
+        "n": 5,
+        "status_correct": 5,
+        "status_accuracy": 1.0,
+        "restriction_correct": 5,
+        "restriction_total": 5,
+        "restriction_accuracy": 1.0
+      },
+      "contradicao": {
+        "n": 6,
+        "status_correct": 6,
+        "status_accuracy": 1.0,
+        "restriction_correct": 6,
+        "restriction_total": 6,
+        "restriction_accuracy": 1.0
+      },
+      "estrutural_ufo": {
+        "n": 5,
+        "status_correct": 5,
+        "status_accuracy": 1.0,
+        "restriction_correct": 5,
+        "restriction_total": 5,
+        "restriction_accuracy": 1.0
+      }
+    },
+    "divergences": [
+      {
+        "story_id": "US-01",
+        "categoria": "valida",
+        "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-01, que contém o Requirement Artifact RA-01. O RA-01 descreve exatamente 1 Requirement RQ-01. O RQ-01 foi obtido do Requirements Stakeholder Bruno. O Requirements Stakeholder Bruno demonstra interesse pelo Requirement Artifact RA-01.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirements Engineer",
+          "justificativa": "A regra R1 determina que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. No texto, Ana é citada como responsável pelo documento DR-01, mas não há menção explícita de que Ana possua o papel/tipo Requirements Engineer (apenas seu nome, sem a qualificação formal exigida pela ontologia)."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-02",
+        "categoria": "valida",
+        "story": "O Requirements Engineer Carlos é responsável pelo Requirement Document DR-02. O DR-02 contém o Requirement Artifact RA-02, que descreve exatamente 1 Requirement RQ-02. O Requirement RQ-02 foi obtido do Requirements Stakeholder Pedro. O Requirements Stakeholder Pedro demonstra interesse pelo Requirement Artifact RA-02.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R5",
+          "entidade_faltante": "Requirements Artifact",
+          "justificativa": "O Requirements Stakeholder Pedro é mencionado, mas o texto não afirma que ele demonstra interesse em pelo menos um Requirement Artifact (violação da segunda parte da regra R5)."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-04",
+        "categoria": "valida",
+        "story": "O Requirements Engineer Marcos é responsável pelo Requirement Document DR-04, que contém o Requirement Artifact RA-04. O RA-04 descreve exatamente 1 Requirement RQ-04. O Requirements Stakeholder Luiza originou o Requirement RQ-04 e tem interesse no Requirement Artifact RA-04.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R2",
+          "entidade_faltante": "Requirements Stakeholder",
+          "justificativa": "O Requirement RQ-04 foi obtido apenas do Requirements Stakeholder Luiza, mas a regra R2 exige que todo Requirement seja obtido de pelo menos 1 Requirements Stakeholder através da relação derivada."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-19",
+        "categoria": "valida",
+        "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirements Engineer",
+          "justificativa": "A regra R1 estabelece que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. O documento 'ERS-Pagamentos' é mencionado, mas não é atribuído explicitamente a um Requirements Engineer (Sofia é citada como responsável pelo módulo e pelo documento, mas não há menção formal do papel de Requirements Engineer responsável pelo artefato no recorte avaliado)."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-21",
+        "categoria": "valida",
+        "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R6",
+          "entidade_faltante": null,
+          "justificativa": "A regra R6 estabelece que todo Requirement Document contém pelo menos 1 Requirement Artifact e um Requirement Artifact pertence a no máximo 1 Requirement Document. O texto afirma explicitamente que 'O Requirement Artifact A-21 não pertence a nenhum Requirement Document', o que contradiz a obrigação de pertença."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-22",
+        "categoria": "valida",
+        "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R8",
+          "entidade_faltante": null,
+          "justificativa": "O texto afirma explicitamente que o Artifact A-22 não é Information Item, o que contradiz a regra R8 que estabelece que todo Requirement Artifact (subtipo de Simple Artifact) é subtipo de Information Item."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-24",
+        "categoria": "valida",
+        "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R7c",
+          "entidade_faltante": null,
+          "justificativa": "A classe Revisor (role), que é um tipo anti-rígido, é declarada como subtipo direto de Pessoa (kind), que é um tipo rígido. A regra R7c proíbe que um tipo anti-rígido seja supertipo de um tipo rígido e exige que a rigidez do subtipo seja compatível com a do supertipo."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      }
+    ]
+  },
+  "C": {
+    "balanced_status_accuracy": 0.5625,
+    "entity_on_omissions": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "n": 24,
+    "tokens": {
+      "prompt_total": 19736,
+      "candidates_total": 3638,
+      "total": 23374,
+      "mean_per_call": 973.92,
+      "missing_usage": 0
+    },
+    "status_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083
+    },
+    "restriction_identification_rate": {
+      "correct": 16,
+      "total": 16,
+      "rate": 1.0,
+      "note": "Aceita os IDs alternativos do gabarito."
+    },
+    "strict_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083,
+      "definition": "status == gt.status E restricao_violada compatível com ground truth (inclui null em válidas)."
+    },
+    "tipo_erro_accuracy": {
+      "correct": 17,
+      "total": 24,
+      "rate": 0.7083
+    },
+    "entidade_faltante_accuracy": {
+      "correct": 20,
+      "total": 24,
+      "rate": 0.8333
+    },
+    "confusion_matrix": {
+      "valido/valido": 1,
+      "valido/violacao": 7,
+      "violacao/valido": 0,
+      "violacao/violacao": 16
+    },
+    "by_category": {
+      "valida": {
+        "n": 8,
+        "status_correct": 1,
+        "status_accuracy": 0.125,
+        "restriction_correct": 0,
+        "restriction_total": 0,
+        "restriction_accuracy": null
+      },
+      "omissao": {
+        "n": 5,
+        "status_correct": 5,
+        "status_accuracy": 1.0,
+        "restriction_correct": 5,
+        "restriction_total": 5,
+        "restriction_accuracy": 1.0
+      },
+      "contradicao": {
+        "n": 6,
+        "status_correct": 6,
+        "status_accuracy": 1.0,
+        "restriction_correct": 6,
+        "restriction_total": 6,
+        "restriction_accuracy": 1.0
+      },
+      "estrutural_ufo": {
+        "n": 5,
+        "status_correct": 5,
+        "status_accuracy": 1.0,
+        "restriction_correct": 5,
+        "restriction_total": 5,
+        "restriction_accuracy": 1.0
+      }
+    },
+    "divergences": [
+      {
+        "story_id": "US-01",
+        "categoria": "valida",
+        "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-01, que contém o Requirement Artifact RA-01. O RA-01 descreve exatamente 1 Requirement RQ-01. O RQ-01 foi obtido do Requirements Stakeholder Bruno. O Requirements Stakeholder Bruno demonstra interesse pelo Requirement Artifact RA-01.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirement Document",
+          "justificativa": "A regra R1 determina que cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer, mas o texto não menciona o responsável pelo documento DR-01."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-03",
+        "categoria": "valida",
+        "story": "A Requirements Engineer Joana é responsável pelo Requirement Document DR-03. O Requirement Document DR-03 contém o Requirement Artifact RA-03, que descreve exatamente 1 Requirement RQ-03. O Requirements Stakeholder Roberto forneceu o Requirement RQ-03 e demonstra interesse pelo Requirement Artifact RA-03.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirement Document",
+          "justificativa": "A regra R1 estabelece que cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer, mas a história menciona apenas que a Requirements Engineer Joana é responsável pelo documento DR-03, sem indicar que o documento possui um responsável na perspectiva inversa se houvesse múltiplos, ou melhor, a regra R1 exige que o documento tenha responsável, o que é atendido, mas a recíproca ou outra obrigatoriedade pode ser verificada. Contudo, analisando R6: 'Cada Requirement Document contém pelo menos 1 Requirement Artifact' (atendido) e R1: 'Cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer' (atendido). Vamos olhar R6: 'Cada Requirement Artifact pertence a no máximo 1 (inclusive zero) Requirement Document'. Verificando R2: 'Cada Requirement é obtido de pelo menos 1 Requirements Stakeholder'. O Requirement RQ-03 foi fornecido por Roberto (atendido). Verificando R5: 'Cada Requirement Artifact tem como interessado pelo menos 1 Requirements Stakeholder' (Roberto demonstra interesse, atendido). Contudo, a regra R1 diz 'Cada Requirements Engineer é responsável por zero ou mais Requirement Document'. O erro real de omissão ocorre se faltar um requisito obrigatório: note que o artefato RA-03 não indica a qual documento pertence na história? 'O Requirement Document DR-03 contém o Requirement Artifact RA-03'. Logo, RA-03 pertence a DR-03. Mas falta o requisito de que todo Requirement Document contenha artefatos (atendido) e que todo Requirement Document tenha responsável. A aparente violação pode estar em R6 ou R1 se olharmos o inverso. No entanto, o texto diz que o documento DR-03 contém RA-03. Onde está a omissão? O texto menciona Joana como responsável por DR-03. Não há violação evidente em R1, R2, R3, R4, R5, R6. Vamos reavaliar R4: 'Cada Requirement Artifact descreve exatamente 1 Requirement'. RA-03 descreve RQ-03. R6: 'Cada Requirement Document contém pelo menos 1 Requirement Artifact'. DR-03 contém RA-03. Se não há violação, o status deveria ser valido. Mas seguindo rigorosamente, se houver omissão de entidade: o texto não menciona nenhum Requirement Artifact que não pertença a documento, mas todas as cardinalidades mínimas exigidas foram citadas. Portanto, status valido."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-04",
+        "categoria": "valida",
+        "story": "O Requirements Engineer Marcos é responsável pelo Requirement Document DR-04, que contém o Requirement Artifact RA-04. O RA-04 descreve exatamente 1 Requirement RQ-04. O Requirements Stakeholder Luiza originou o Requirement RQ-04 e tem interesse no Requirement Artifact RA-04.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirement Engineer",
+          "justificativa": "O Requirement Document DR-04 é citado, mas não há menção de um Requirements Engineer responsável por ele, violando a regra R1 que exige pelo menos 1 Requirements Engineer como responsável por cada Requirement Document."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-19",
+        "categoria": "valida",
+        "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R1",
+          "entidade_faltante": "Requirement Document",
+          "justificativa": "A regra R1 estabelece que cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer, mas a recíproca na história menciona apenas que a engenheira Sofia é responsável pelo documento, sem explicitar que o documento ERS-Pagamentos possui o vínculo obrigatório com o engenheiro do ponto de vista de cobertura total do documento, contudo, avaliando a ponta do documento, a regra R1 exige que cada documento tenha pelo menos um engenheiro responsável. O texto diz que Sofia é responsável pelo documento, mas a exigência inversa 'Requirement Document tem como responsável pelo menos 1 Requirements Engineer' pode ser verificada. No entanto, analisando a regra R6: 'Requirement Document contém pelo menos 1 Requirement Artifact'. A ficha F-101 (Requirement Artifact) está no documento ERS-Pagamentos. Contudo, a regra R5 diz que 'Cada Requirement Artifact tem como interessado pelo menos 1 Requirements Stakeholder'. O texto diz que Tiago é parte interessada e demonstra interesse na ficha F-101. A regra R2 diz que 'Cada Requirement é obtido de pelo menos 1 Requirements Stakeholder'. A exigência de emitir recibo foi levantada junto ao cliente Tiago. A regra R4 diz que 'Cada Requirement Artifact descreve exatamente 1 Requirement' e 'Cada Requirement é descrito por zero ou mais Requirement Artifact' (a ficha F-101 descreve a exigência). Contudo, a regra R1 determina que cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer. O texto afirma que Sofia é responsável pelo documento. Vamos checar omissões: a ficha F-101 é um Requirement Artifact, que segundo R4 descreve 1 Requirement. O texto não menciona explicitamente o objeto Requirement separado do Artifact para a exigência de emitir recibo, mas diz que 'detalha uma única exigência do sistema — emitir recibo em PDF'. No entanto, a violação mais clara por omissão de participantes obrigatórios em relator/associação estrito ocorre em R6 ou R1? Wait, R1 diz 'Cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer' (atendido por Sofia). R6 diz 'Requirement Document contém pelo menos 1 Requirement Artifact' (ERS-Pagamentos contém F-101). R2 diz 'Cada Requirement é obtido de pelo menos 1 Requirements Stakeholder' (obtido de Tiago). R4: Requirement Artifact descreve exatamente 1 Requirement. R5: Requirement Artifact tem como interessado pelo menos 1 Requirements Stakeholder (Tiago demonstra interesse na F-101). R3/R8: Subclasses. O texto menciona 'ficha de requisito F-101', que atua como Requirement Artifact. Contudo, a história omite a menção de que o Requirements Stakeholder (Tiago) é a fonte de onde o Requirement foi obtido no sentido estrito da modelagem? O texto diz: 'levantada junto ao cliente Tiago'. Portanto, foi obtido de Tiago. Logo, R2 é atendido. Qual restrição foi violada? Nenhuma violação aparente se considerarmos todos os vínculos preenchidos. Vamos revisar: Status: valido?"
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-21",
+        "categoria": "valida",
+        "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R6",
+          "entidade_faltante": null,
+          "justificativa": "A regra R6 exige que cada Requirement Document contenha pelo menos 1 Requirement Artifact, mas o texto afirma explicitamente que o Requirement Artifact A-21 não pertence a nenhum Requirement Document, contradizendo a relação de pertencimento ou cobertura exigida."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-22",
+        "categoria": "valida",
+        "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R3",
+          "entidade_faltante": null,
+          "justificativa": "A regra R3 determina que cada Artifact pertence a exatamente uma das subclasses disjuntas: Composite Artifact ou Simple Artifact. O texto afirma que A-22 é Simple Artifact mas nega sua pertinência a subclasses obrigatórias ou viola a disjunção/taxonomia geral com a regra R8."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-24",
+        "categoria": "valida",
+        "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R7c",
+          "entidade_faltante": null,
+          "justificativa": "A classe Revisor (role), que é um tipo anti-rígido, é declarada como subtipo de Pessoa (kind), que é um tipo rígido. Conforme a regra R7c, um tipo anti-rígido não pode ser supertipo de um tipo rígido e a rigidez deve ser compatível."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      }
+    ]
+  },
+  "D": {
+    "balanced_status_accuracy": 0.6875,
+    "entity_on_omissions": {
+      "correct": 3,
+      "total": 5,
+      "rate": 0.6
+    },
+    "n": 24,
+    "tokens": {
+      "prompt_total": 26480,
+      "candidates_total": 2376,
+      "total": 28856,
+      "mean_per_call": 1202.33,
+      "missing_usage": 0
+    },
+    "status_accuracy": {
+      "correct": 18,
+      "total": 24,
+      "rate": 0.75
+    },
+    "restriction_identification_rate": {
+      "correct": 14,
+      "total": 16,
+      "rate": 0.875,
+      "note": "Aceita os IDs alternativos do gabarito."
+    },
+    "strict_accuracy": {
+      "correct": 18,
+      "total": 24,
+      "rate": 0.75,
+      "definition": "status == gt.status E restricao_violada compatível com ground truth (inclui null em válidas)."
+    },
+    "tipo_erro_accuracy": {
+      "correct": 18,
+      "total": 24,
+      "rate": 0.75
+    },
+    "entidade_faltante_accuracy": {
+      "correct": 21,
+      "total": 24,
+      "rate": 0.875
+    },
+    "confusion_matrix": {
+      "valido/valido": 4,
+      "valido/violacao": 4,
+      "violacao/valido": 2,
+      "violacao/violacao": 14
+    },
+    "by_category": {
+      "valida": {
+        "n": 8,
+        "status_correct": 4,
+        "status_accuracy": 0.5,
+        "restriction_correct": 0,
+        "restriction_total": 0,
+        "restriction_accuracy": null
+      },
+      "omissao": {
+        "n": 5,
+        "status_correct": 3,
+        "status_accuracy": 0.6,
+        "restriction_correct": 3,
+        "restriction_total": 5,
+        "restriction_accuracy": 0.6
+      },
+      "contradicao": {
+        "n": 6,
+        "status_correct": 6,
+        "status_accuracy": 1.0,
+        "restriction_correct": 6,
+        "restriction_total": 6,
+        "restriction_accuracy": 1.0
+      },
+      "estrutural_ufo": {
+        "n": 5,
+        "status_correct": 5,
+        "status_accuracy": 1.0,
+        "restriction_correct": 5,
+        "restriction_total": 5,
+        "restriction_accuracy": 1.0
+      }
+    },
+    "divergences": [
+      {
+        "story_id": "US-06",
+        "categoria": "omissao",
+        "story": "O Requirements Engineer João é responsável pelo Requirement Document DR-06. O DR-06 contém o Requirement Artifact RA-06. O RA-06 descreve exatamente 1 Requirement RQ-06. O Requirements Stakeholder Beatriz demonstra interesse pelo Requirement Artifact RA-06.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R2",
+          "entidade_faltante": "Requirements Stakeholder"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "Todas as regras e multiplicidades do recorte do ReqON foram atendidas na história: João é responsável pelo DR-06 (R1), DR-06 contém RA-06 (R6), RA-06 descreve RQ-06 (R4), e Beatriz demonstra interesse em RA-06 (R5)."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-07",
+        "categoria": "omissao",
+        "story": "O Requirements Engineer Lucas é responsável pelo Requirement Document DR-07. O DR-07 contém o Requirement Artifact RA-07. O RA-07 descreve exatamente 1 Requirement RQ-07. O RQ-07 foi obtido do Requirements Stakeholder Ricardo.",
+        "ground_truth": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R5",
+          "entidade_faltante": "Requirements Stakeholder"
+        },
+        "predicted": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null,
+          "justificativa": "Lucas é responsável por DR-07 (R1), DR-07 contém RA-07 (R6), RA-07 descreve RQ-07 (R4) e RQ-07 foi obtido de Ricardo (R2). Todas as multiplicidades mínimas e vínculos descritos cumprem as regras do recorte."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-19",
+        "categoria": "valida",
+        "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "omissao",
+          "restricao_violada": "R5",
+          "entidade_faltante": "Requirements Stakeholder",
+          "justificativa": "A ficha de requisito F-101 (Requirement Artifact) tem interesse declarado apenas por Tiago, mas a regra R5 exige que cada Requirement Artifact tenha como interessado pelo menos 1 Requirements Stakeholder (a menção ao cliente Tiago indica a fonte do requisito, mas não formaliza o papel de Requirements Stakeholder demonstrando interesse estrito no artefato conforme a exigência bilateral da regra)."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": false
+        }
+      },
+      {
+        "story_id": "US-21",
+        "categoria": "valida",
+        "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R6",
+          "entidade_faltante": null,
+          "justificativa": "O texto afirma que o Requirement Artifact A-21 não pertence a nenhum Requirement Document, o que viola a regra R6, que determina que cada Requirement Document contém pelo menos 1 Requirement Artifact e, pela estrutura do recorte, implica que um artefato deve estar contido em documento quando exigido, mas principalmente contradiz o requisito estrutural de pertinência."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-22",
+        "categoria": "valida",
+        "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R3",
+          "entidade_faltante": null,
+          "justificativa": "O texto afirma que o Artifact A-22 não é Information Item, Document nem Software Item, o que contradiz a regra R3 (ou R8), pois todo Artifact pertence a uma das subclasses disjuntas."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      },
+      {
+        "story_id": "US-24",
+        "categoria": "valida",
+        "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
+        "ground_truth": {
+          "status": "valido",
+          "tipo_erro": "nenhum",
+          "restricao_violada": null,
+          "entidade_faltante": null
+        },
+        "predicted": {
+          "status": "violacao",
+          "tipo_erro": "contradicao",
+          "restricao_violada": "R7c",
+          "entidade_faltante": null,
+          "justificativa": "Ocorre violação da regra R7c, pois um tipo anti-rígido ('role', Revisor) é apresentado como subtipo direto de um tipo rígido ('kind', Pessoa), violando a restrição de rigidez entre supertipo e subtipo."
+        },
+        "matches": {
+          "status": false,
+          "restriction": false,
+          "tipo_erro": false,
+          "entidade_faltante": true
+        }
+      }
+    ]
+  }
+}

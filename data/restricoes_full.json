@@ -2,10 +2,13 @@
   {
     "relacao": "instance of",
     "relacao_id": "10uSSX6GAqACBBSr",
+    "is_derived": false,
+    "pacote": "/ReqON/UFO-C",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "K.oSSX6GAqACBBRc",
         "classe": "Function",
         "pacote": "/ReqON/UFO-C"
@@ -13,6 +16,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "clFiSX6GAqACBBPq",
         "classe": "Function Universal",
         "pacote": "/ReqON/UFO-C"
@@ -22,10 +26,13 @@
   {
     "relacao": "propositional content of",
     "relacao_id": "7sAeaX6GAqACBAwO",
+    "is_derived": false,
+    "pacote": "/ReqON/UFO-C",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "Wrf2aX6GAqACBAq.",
         "classe": "Proposition",
         "pacote": "/ReqON/UFO-C"
@@ -33,6 +40,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "RoAOaX6GAqACBArO",
         "classe": "Intentional Moment",
         "pacote": "/ReqON/UFO-C"
@@ -42,10 +50,13 @@
   {
     "relacao": "propositional content of",
     "relacao_id": "wGCeaX6GAqACBAxM",
+    "is_derived": false,
+    "pacote": "/ReqON/UFO-C",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "sSf2aX6GAqACBAq4",
         "classe": "Goal",
         "pacote": "/ReqON/UFO-C"
@@ -53,6 +64,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "01FOaX6GAqACBAtM",
         "classe": "Intention",
         "pacote": "/ReqON/UFO-C"
@@ -62,10 +74,13 @@
   {
     "relacao": "inheres in",
     "relacao_id": "ryHOaX6GAqACBAuD",
+    "is_derived": false,
+    "pacote": "/ReqON/UFO-C",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "RoAOaX6GAqACBArO",
         "classe": "Intentional Moment",
         "pacote": "/ReqON/UFO-C"
@@ -73,6 +88,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "6toOaX6GAqACBArc",
         "classe": "Agent",
         "pacote": "/ReqON/UFO-C"
@@ -80,12 +96,207 @@
     ]
   },
   {
-    "relacao": "implements",
-    "relacao_id": "So78SX6GAqACBBLV",
+    "relacao": "inheres in",
+    "relacao_id": "z6_eaX6GAqACBAzJ",
+    "is_derived": false,
+    "pacote": "/ReqON/RSRO",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
+        "classe_id": ".pEOaX6GAqACBAry",
+        "classe": "Stakeholder Intention",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "H76eaX6GAqACBAxm",
+        "classe": "Requirements Stakeholder",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "propositional content of",
+    "relacao_id": "YvU.aX6GAqACBAzj",
+    "is_derived": false,
+    "pacote": "/ReqON/RSRO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "1bJuaX6GAqACBAvT",
+        "classe": "Requirements",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": ".pEOaX6GAqACBAry",
+        "classe": "Stakeholder Intention",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "inheres in",
+    "relacao_id": "wpLRaX6GAqACBA66",
+    "is_derived": false,
+    "pacote": "/ReqON/RSRO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "H76eaX6GAqACBAxm",
+        "classe": "Requirements Stakeholder",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "0..*",
+        "aggregation": "NONE",
+        "classe_id": "jNNRaX6GAqACBA6n",
+        "classe": "Stakeholder Belief",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "got from",
+    "relacao_id": "hla.aX6GAqACBAzx",
+    "is_derived": true,
+    "pacote": "/ReqON/RSRO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "0..*",
+        "aggregation": "NONE",
+        "classe_id": "1bJuaX6GAqACBAvT",
+        "classe": "Requirements",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "H76eaX6GAqACBAxm",
+        "classe": "Requirements Stakeholder",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "got from",
+    "relacao_id": "p3.xaX6GAqACBA8o",
+    "is_derived": true,
+    "pacote": "/ReqON/RSRO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "1",
+        "aggregation": "NONE",
+        "classe_id": "bHAxaX6GAqACBA7f",
+        "classe": "Assumption",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "H76eaX6GAqACBAxm",
+        "classe": "Requirements Stakeholder",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "propositional content of",
+    "relacao_id": "9o0xaX6GAqACBA72",
+    "is_derived": false,
+    "pacote": "/ReqON/RSRO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "1",
+        "aggregation": "NONE",
+        "classe_id": "bHAxaX6GAqACBA7f",
+        "classe": "Assumption",
+        "pacote": "/ReqON/RSRO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1..*",
+        "aggregation": "NONE",
+        "classe_id": "jNNRaX6GAqACBA6n",
+        "classe": "Stakeholder Belief",
+        "pacote": "/ReqON/RSRO"
+      }
+    ]
+  },
+  {
+    "relacao": "-alternativeGoal",
+    "relacao_id": "oYOBaX6GAqACBA2P",
+    "is_derived": false,
+    "pacote": "/ReqON/GORO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "0..*",
+        "aggregation": "NONE",
+        "classe_id": "L_R.aX6GAqACBA0U",
+        "classe": "Requirement",
+        "pacote": "/ReqON/GORO"
+      },
+      {
+        "papel": "-mainGoal",
+        "cardinalidade": "0..1",
+        "aggregation": "NONE",
+        "classe_id": "L_R.aX6GAqACBA0U",
+        "classe": "Requirement",
+        "pacote": "/ReqON/GORO"
+      }
+    ]
+  },
+  {
+    "relacao": "-subGoal",
+    "relacao_id": "qEwBaX6GAqACBA1n",
+    "is_derived": false,
+    "pacote": "/ReqON/GORO",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "0..*",
+        "aggregation": "NONE",
+        "classe_id": "L_R.aX6GAqACBA0U",
+        "classe": "Requirement",
+        "pacote": "/ReqON/GORO"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "0..1",
+        "aggregation": "SHARED",
+        "classe_id": "L_R.aX6GAqACBA0U",
+        "classe": "Requirement",
+        "pacote": "/ReqON/GORO"
+      }
+    ]
+  },
+  {
+    "relacao": "implements",
+    "relacao_id": "So78SX6GAqACBBLV",
+    "is_derived": false,
+    "pacote": "/ReqON",
+    "pontas": [
+      {
+        "papel": "",
+        "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "G9M8SX6GAqACBBI3",
         "classe": "Program",
         "pacote": "/ReqON"
@@ -93,6 +304,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "vct8SX6GAqACBBK9",
         "classe": "Software Function Universal",
         "pacote": "/ReqON"
@@ -102,10 +314,13 @@
   {
     "relacao": "describes",
     "relacao_id": "HA9CSX6GAqACBBMS",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -113,6 +328,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "FoZ8SX6GAqACBBKj",
         "classe": "Requirement",
         "pacote": "/ReqON"
@@ -122,10 +338,13 @@
   {
     "relacao": "refers to",
     "relacao_id": "T0HCSX6GAqACBBM_",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "ACl8SX6GAqACBBKv",
         "classe": "Functional Requirement",
         "pacote": "/ReqON"
@@ -133,6 +352,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "vct8SX6GAqACBBK9",
         "classe": "Software Function Universal",
         "pacote": "/ReqON"
@@ -142,10 +362,13 @@
   {
     "relacao": "intends to satisfy",
     "relacao_id": "3pIiSX6GAqACBBNn",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "G9M8SX6GAqACBBI3",
         "classe": "Program",
         "pacote": "/ReqON"
@@ -153,6 +376,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -162,10 +386,13 @@
   {
     "relacao": "intends to implement",
     "relacao_id": "TmoiSX6GAqACBBNv",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..1",
+        "aggregation": "NONE",
         "classe_id": "G9M8SX6GAqACBBI3",
         "classe": "Program",
         "pacote": "/ReqON"
@@ -173,6 +400,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "hKa8SX6GAqACBBJh",
         "classe": "Program Specification",
         "pacote": "/ReqON"
@@ -182,10 +410,13 @@
   {
     "relacao": "intends to satisfy",
     "relacao_id": "BsWiSX6GAqACBBO5",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "hKa8SX6GAqACBBJh",
         "classe": "Program Specification",
         "pacote": "/ReqON"
@@ -193,6 +424,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -202,10 +434,13 @@
   {
     "relacao": "instance of",
     "relacao_id": "TO3iSX6GAqACBBQf",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "NdbiSX6GAqACBBQK",
         "classe": "Software Function",
         "pacote": "/ReqON"
@@ -213,6 +448,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "vct8SX6GAqACBBK9",
         "classe": "Software Function Universal",
         "pacote": "/ReqON"
@@ -222,10 +458,13 @@
   {
     "relacao": "constituted by",
     "relacao_id": "fGSySX6GAqACBBVH",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "ceVSSX6GAqACBBTs",
         "classe": "Loaded Program Copy",
         "pacote": "/ReqON"
@@ -233,6 +472,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "NdbiSX6GAqACBBQK",
         "classe": "Software Function",
         "pacote": "/ReqON"
@@ -242,10 +482,13 @@
   {
     "relacao": "execution of",
     "relacao_id": "hmBySX6GAqACBBVo",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "qu_SSX6GAqACBBUY",
         "classe": "Porgram Copy Execution",
         "pacote": "/ReqON"
@@ -253,6 +496,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "ceVSSX6GAqACBBTs",
         "classe": "Loaded Program Copy",
         "pacote": "/ReqON"
@@ -262,10 +506,13 @@
   {
     "relacao": "inheres in",
     "relacao_id": "y9gqSX6GAqACBBYq",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "ceVSSX6GAqACBBTs",
         "classe": "Loaded Program Copy",
         "pacote": "/ReqON"
@@ -273,6 +520,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "8dqKSX6GAqACBBW1",
         "classe": "Machine",
         "pacote": "/ReqON"
@@ -282,10 +530,13 @@
   {
     "relacao": "participates in",
     "relacao_id": "Pb0qSX6GAqACBBZG",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "OM6KSX6GAqACBBW_",
         "classe": "Controller",
         "pacote": "/ReqON"
@@ -293,6 +544,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "qu_SSX6GAqACBBUY",
         "classe": "Porgram Copy Execution",
         "pacote": "/ReqON"
@@ -302,10 +554,13 @@
   {
     "relacao": "brings about",
     "relacao_id": "3i6qSX6GAqACBBZu",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "qu_SSX6GAqACBBUY",
         "classe": "Porgram Copy Execution",
         "pacote": "/ReqON"
@@ -313,6 +568,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "VPVKSX6GAqACBBXx",
         "classe": "Observable State",
         "pacote": "/ReqON"
@@ -322,10 +578,13 @@
   {
     "relacao": "materalization of",
     "relacao_id": "LOZqSX6GAqACBBaO",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "G9M8SX6GAqACBBI3",
         "classe": "Program",
         "pacote": "/ReqON"
@@ -333,6 +592,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "ceVSSX6GAqACBBTs",
         "classe": "Loaded Program Copy",
         "pacote": "/ReqON"
@@ -342,10 +602,13 @@
   {
     "relacao": "describes",
     "relacao_id": "B6uaSX6GAqACBBb6",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "hKa8SX6GAqACBBJh",
         "classe": "Program Specification",
         "pacote": "/ReqON"
@@ -353,6 +616,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "vct8SX6GAqACBBK9",
         "classe": "Software Function Universal",
         "pacote": "/ReqON"
@@ -362,10 +626,13 @@
   {
     "relacao": "refers to",
     "relacao_id": "hwO1aX6GAqACBBJm",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "RGk1aX6GAqACBBId",
         "classe": "FUnctional Requirement",
         "pacote": "/ReqON"
@@ -373,6 +640,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "vct8SX6GAqACBBK9",
         "classe": "Software Function Universal",
         "pacote": "/ReqON"
@@ -382,10 +650,13 @@
   {
     "relacao": "refers to",
     "relacao_id": "0aL1aX6GAqACBBLG",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "nyt1aX6GAqACBBKr",
         "classe": "Product Quality Requirement",
         "pacote": "/ReqON"
@@ -393,6 +664,7 @@
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "skj1aX6GAqACBBK5",
         "classe": "Quality Characteristic",
         "pacote": "/ReqON"
@@ -402,10 +674,13 @@
   {
     "relacao": "(sem nome) b26NaX6GAqACBBMs",
     "relacao_id": "b26NaX6GAqACBBMs",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "2..*",
+        "aggregation": "NONE",
         "classe_id": "bi_5aX6GAqACBBGn",
         "classe": "Artifact",
         "pacote": "/ReqON"
@@ -413,6 +688,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "SHARED",
         "classe_id": "99wFaX6GAqACBBGz",
         "classe": "Composite Artifact",
         "pacote": "/ReqON"
@@ -422,10 +698,13 @@
   {
     "relacao": "responsible for",
     "relacao_id": "AmgtaX6GAqACBBOU",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "1lAuaX6GAqACBAuc",
         "classe": "Stakeholder",
         "pacote": "/ReqON"
@@ -433,6 +712,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "bi_5aX6GAqACBBGn",
         "classe": "Artifact",
         "pacote": "/ReqON"
@@ -442,10 +722,13 @@
   {
     "relacao": "(sem nome) m9btaX6GAqACBBQd",
     "relacao_id": "m9btaX6GAqACBBQd",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -453,6 +736,7 @@
       {
         "papel": "",
         "cardinalidade": "0..1",
+        "aggregation": "SHARED",
         "classe_id": "RMTtaX6GAqACBBQU",
         "classe": "Requirement Document",
         "pacote": "/ReqON"
@@ -462,10 +746,13 @@
   {
     "relacao": "inheres in",
     "relacao_id": "GiqdaX6GAqACBBR9",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "ryrVaX6GAqACBBH3",
         "classe": "Stakeholder Intention",
         "pacote": "/ReqON"
@@ -473,6 +760,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -482,10 +770,13 @@
   {
     "relacao": "got from",
     "relacao_id": "H1.daX6GAqACBBSb",
+    "is_derived": true,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "FoZ8SX6GAqACBBKj",
         "classe": "Requirement",
         "pacote": "/ReqON"
@@ -493,6 +784,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -502,10 +794,13 @@
   {
     "relacao": "interested in",
     "relacao_id": "WgDdaX6GAqACBBTD",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -513,6 +808,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "c9Y8SX6GAqACBBIl",
         "classe": "Requirement Artifact",
         "pacote": "/ReqON"
@@ -522,10 +818,13 @@
   {
     "relacao": "responsible for",
     "relacao_id": "HKY9aX6GAqACBBUT",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "lf8daX6GAqACBBRs",
         "classe": "Requirements Engineer",
         "pacote": "/ReqON"
@@ -533,6 +832,7 @@
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "RMTtaX6GAqACBBQU",
         "classe": "Requirement Document",
         "pacote": "/ReqON"
@@ -542,10 +842,13 @@
   {
     "relacao": "propositional content of",
     "relacao_id": "yJa9aX6GAqACBBVP",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "y8kdaX6GAqACBBRW",
         "classe": "Assumption",
         "pacote": "/ReqON"
@@ -553,6 +856,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "R5ftaX6GAqACBBRC",
         "classe": "Stakeholder Belief",
         "pacote": "/ReqON"
@@ -562,10 +866,13 @@
   {
     "relacao": "got from",
     "relacao_id": "jmCDaX6GAqACBBW9",
+    "is_derived": true,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1",
+        "aggregation": "NONE",
         "classe_id": "y8kdaX6GAqACBBRW",
         "classe": "Assumption",
         "pacote": "/ReqON"
@@ -573,6 +880,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -582,10 +890,13 @@
   {
     "relacao": "inheres in",
     "relacao_id": "oDuDaX6GAqACBBXZ",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "R5ftaX6GAqACBBRC",
         "classe": "Stakeholder Belief",
         "pacote": "/ReqON"
@@ -593,6 +904,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "4f0daX6GAqACBBRg",
         "classe": "Requirements Stakeholder",
         "pacote": "/ReqON"
@@ -602,23 +914,37 @@
   {
     "relacao": "intends to operationalize",
     "relacao_id": "f.thaX6GAqACBA6L",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "0..*",
+        "aggregation": "NONE",
         "classe_id": "t4IhaX6GAqACBA4A",
         "classe": "Task",
         "pacote": "/ReqON"
+      },
+      {
+        "papel": "",
+        "cardinalidade": "1",
+        "aggregation": "NONE",
+        "classe_id": "L_R.aX6GAqACBA0U",
+        "classe": "Requirement",
+        "pacote": "/ReqON/GORO"
       }
     ]
   },
   {
     "relacao": "(sem nome) 2KBhaX6GAqACBA5n",
     "relacao_id": "2KBhaX6GAqACBA5n",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "2..*",
+        "aggregation": "NONE",
         "classe_id": "t4IhaX6GAqACBA4A",
         "classe": "Task",
         "pacote": "/ReqON"
@@ -626,6 +952,7 @@
       {
         "papel": "",
         "cardinalidade": "0..1",
+        "aggregation": "SHARED",
         "classe_id": "fL8haX6GAqACBA44",
         "classe": "Complex Task",
         "pacote": "/ReqON"
@@ -635,10 +962,13 @@
   {
     "relacao": "propositional content of",
     "relacao_id": "CfINaX6GAqACBBL0",
+    "is_derived": false,
+    "pacote": "/ReqON",
     "pontas": [
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "FoZ8SX6GAqACBBKj",
         "classe": "Requirement",
         "pacote": "/ReqON"
@@ -646,6 +976,7 @@
       {
         "papel": "",
         "cardinalidade": "1..*",
+        "aggregation": "NONE",
         "classe_id": "ryrVaX6GAqACBBH3",
         "classe": "Stakeholder Intention",
         "pacote": "/ReqON"

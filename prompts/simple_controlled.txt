@@ -1,0 +1,5 @@
+R1: Todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável.
+R2: Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder. Relação derivada.
+R4: Todo Requirement Artifact deve descrever exatamente 1 Requirement (nem 0, nem 2 ou mais).
+R5: Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado. Todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact.
+R6: Todo Requirement Document contém pelo menos 1 Requirement Artifact; e um Requirement Artifact pertence a no máximo 1 Requirement Document.
