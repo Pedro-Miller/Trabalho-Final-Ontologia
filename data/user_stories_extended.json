@@ -87,13 +87,14 @@
     "id": "US-08",
     "categoria": "omissao",
     "nivel": "abox",
-    "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-08, porém nenhum Requirement Artifact está listado como parte integrante do DR-08.",
+    "story": "A Requirements Engineer Ana é responsável pelo Requirement Document DR-08. O texto não informa o conteúdo de DR-08.",
     "ground_truth": {
       "status": "violacao",
       "tipo_erro": "omissao",
       "restricao_violada": "R6",
       "entidade_faltante": "Requirement Artifact"
-    }
+    },
+    "nota": "Omissão de conteúdo, sem negar que existam partes."
   },
   {
     "id": "US-09",
@@ -116,7 +117,10 @@
       "status": "violacao",
       "tipo_erro": "contradicao",
       "restricao_violada": "R3",
-      "restricoes_aceitas": ["R3", "R8"],
+      "restricoes_aceitas": [
+        "R3",
+        "R8"
+      ],
       "entidade_faltante": null
     }
   },
@@ -160,20 +164,21 @@
     "id": "US-14",
     "categoria": "estrutural_ufo",
     "nivel": "tbox",
-    "story": "Em uma versão do modelo, a classe Requirements Engineer (role) foi registrada como supertipo direto da classe Stakeholder (kind).",
+    "story": "Em um modelo alternativo, a classe Auditor (role) é supertipo direto de Pessoa (kind).",
     "ground_truth": {
       "status": "violacao",
       "tipo_erro": "contradicao",
       "restricao_violada": "R7c",
       "entidade_faltante": null
-    }
+    },
+    "nota": "Hierarquia isolada, sem introduzir ciclo no ReqON."
   },
   {
     "id": "US-15",
     "categoria": "estrutural_ufo",
-    "nivel": "abox",
-    "story": "O Stakeholder Carlos foi registrado como exercendo o papel de Requirements Stakeholder, porém explicitamente sem ter originado nenhum Requirement (got from), sem possuir intenções/crenças de requisito e sem demonstrar interesse em nenhum Requirement Artifact (interested in).",
-    "nota": "Redação revisada após auditoria ontológica de R7d para distinguir especialização (is-a Stakeholder) de participação em relações fundantes.",
+    "nivel": "tbox",
+    "story": "Em um modelo proposto, Revisor é um role que pode ser exercido independentemente de qualquer relação, passada ou presente.",
+    "nota": "Negação da dependência relacional, sem ativar R5.",
     "ground_truth": {
       "status": "violacao",
       "tipo_erro": "contradicao",
@@ -204,7 +209,10 @@
       "status": "violacao",
       "tipo_erro": "contradicao",
       "restricao_violada": "R7e",
-      "restricoes_aceitas": ["R7e", "R3"],
+      "restricoes_aceitas": [
+        "R7e",
+        "R3"
+      ],
       "entidade_faltante": null
     }
   },
@@ -212,8 +220,8 @@
     "id": "US-18",
     "categoria": "omissao",
     "nivel": "abox",
-    "story": "A engenheira de requisitos Marina é responsável pelo Requirement Document DR-18, que contém o Requirement Artifact RA-18 descrevendo exatamente 1 Requirement RQ-18, obtido do Requirements Stakeholder Rafael. Há também o Requirements Stakeholder Helena registrado no projeto, mas não há menção de interesse de Helena em nenhum Requirement Artifact.",
-    "nota": "Caso novo para cobrir a cardinalidade inversa 1..* de R5 (Requirements Stakeholder -> Requirement Artifact).",
+    "story": "A engenheira de requisitos Marina é responsável pelo Requirement Document DR-18, que contém o Requirement Artifact RA-18 descrevendo exatamente 1 Requirement RQ-18, obtido do Requirements Stakeholder Rafael. Rafael demonstra interesse em RA-18. Há também o Requirements Stakeholder Helena registrado no projeto, mas não há menção de interesse de Helena em nenhum Requirement Artifact.",
+    "nota": "Somente Helena carece de vínculo de interesse declarado.",
     "ground_truth": {
       "status": "violacao",
       "tipo_erro": "omissao",
@@ -225,8 +233,68 @@
     "id": "US-19",
     "categoria": "valida",
     "nivel": "abox",
-    "story": "Como parte da especificação do módulo de pagamentos, a engenheira responsável Sofia mantém o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente interessado Tiago, que acompanha e revisa a própria ficha F-101.",
-    "nota": "Caso adversarial válido parafraseado em português natural (sem rótulos literais em inglês) para avaliar resistência a falsos positivos.",
+    "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+    "nota": "Controle válido em português.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    }
+  },
+  {
+    "id": "US-20",
+    "categoria": "contradicao",
+    "nivel": "abox",
+    "story": "O Requirement Artifact A-20 não descreve nenhum Requirement. A Requirements Stakeholder Rosa declara interesse em A-20.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null
+    }
+  },
+  {
+    "id": "US-21",
+    "categoria": "valida",
+    "nivel": "abox",
+    "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    }
+  },
+  {
+    "id": "US-22",
+    "categoria": "valida",
+    "nivel": "abox",
+    "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    }
+  },
+  {
+    "id": "US-23",
+    "categoria": "contradicao",
+    "nivel": "abox",
+    "story": "O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R5",
+      "entidade_faltante": null
+    }
+  },
+  {
+    "id": "US-24",
+    "categoria": "valida",
+    "nivel": "tbox",
+    "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
     "ground_truth": {
       "status": "valido",
       "tipo_erro": "nenhum",

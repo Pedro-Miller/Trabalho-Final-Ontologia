@@ -6,10 +6,11 @@
     "relacao_id": "HKY9aX6GAqACBBUT",
     "is_derived": false,
     "aggregation": "NONE",
-    "regra_nl": "Todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável.",
+    "regra_nl": "Cada Requirements Engineer é responsável por zero ou mais Requirement Document. Cada Requirement Document tem como responsável pelo menos 1 Requirements Engineer.",
     "formal": "responsible for: Requirements Engineer [1..*] -- Requirement Document [0..*]",
     "erro_alvo": [
-      "omissao"
+      "omissao",
+      "contradicao_cardinalidade"
     ],
     "pontas": [
       {
@@ -38,10 +39,11 @@
     "relacao_id": "H1.daX6GAqACBBSb",
     "is_derived": true,
     "aggregation": "NONE",
-    "regra_nl": "Todo Requirement deve ser obtido de pelo menos 1 Requirements Stakeholder (relação derivada).",
+    "regra_nl": "Cada Requirement é obtido de pelo menos 1 Requirements Stakeholder. Cada Requirements Stakeholder é fonte de zero ou mais Requirement. Relação derivada.",
     "formal": "got from: Requirement [0..*] -- Requirements Stakeholder [1..*] (derived=True)",
     "erro_alvo": [
-      "omissao"
+      "omissao",
+      "contradicao_cardinalidade"
     ],
     "pontas": [
       {
@@ -68,7 +70,7 @@
     "tipo": "disjuncao_completude",
     "relacao": ":mereological structure {disjoint, complete}",
     "relacao_id": "RLDNaX6GAqACBBNx",
-    "regra_nl": "Simple Artifact e Composite Artifact são {disjoint, complete}; portanto Requirement Artifact (herda de Simple Artifact) e Requirement Document (herda de Composite Artifact) são disjuntos: uma entidade não pode ser ambos.",
+    "regra_nl": "Cada Artifact pertence a exatamente uma destas subclasses disjuntas: Composite Artifact, Simple Artifact. Requirement Artifact é subtipo de Simple Artifact. Requirement Document é subtipo de Composite Artifact.",
     "formal": "disjoint=True; complete=True; filhos=['Composite Artifact', 'Simple Artifact']",
     "erro_alvo": [
       "contradicao_disjuncao"
@@ -100,7 +102,7 @@
     "relacao_id": "HA9CSX6GAqACBBMS",
     "is_derived": false,
     "aggregation": "NONE",
-    "regra_nl": "Todo Requirement Artifact deve descrever exatamente 1 Requirement (nem 0, nem 2 ou mais).",
+    "regra_nl": "Cada Requirement Artifact descreve exatamente 1 Requirement. Cada Requirement é descrito por zero ou mais Requirement Artifact.",
     "formal": "describes: Requirement Artifact [0..*] -- Requirement [1]",
     "erro_alvo": [
       "omissao",
@@ -133,10 +135,11 @@
     "relacao_id": "WgDdaX6GAqACBBTD",
     "is_derived": false,
     "aggregation": "NONE",
-    "regra_nl": "Todo Requirement Artifact deve ter pelo menos 1 Requirements Stakeholder interessado, e todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact.",
+    "regra_nl": "Cada Requirements Stakeholder demonstra interesse em pelo menos 1 Requirement Artifact. Cada Requirement Artifact tem como interessado pelo menos 1 Requirements Stakeholder.",
     "formal": "interested in: Requirements Stakeholder [1..*] -- Requirement Artifact [1..*]",
     "erro_alvo": [
-      "omissao"
+      "omissao",
+      "contradicao_cardinalidade"
     ],
     "pontas": [
       {
@@ -165,7 +168,7 @@
     "relacao_id": "m9btaX6GAqACBBQd",
     "is_derived": false,
     "aggregation": "SHARED",
-    "regra_nl": "Todo Requirement Document contém pelo menos 1 Requirement Artifact; e um Requirement Artifact pertence a no máximo 1 Requirement Document.",
+    "regra_nl": "Cada Requirement Artifact pertence a no máximo 1 (inclusive zero) Requirement Document. Cada Requirement Document contém pelo menos 1 Requirement Artifact.",
     "formal": "(sem nome) m9btaX6GAqACBBQd: Requirement Artifact [1..*] -- Requirement Document [0..1] (aggregation=SHARED)",
     "erro_alvo": [
       "omissao",
@@ -209,12 +212,12 @@
     "tipo": "estrutural_ufo",
     "relacao": "Invariante de identidade: subkind precisa de provedor de identidade",
     "relacao_id": null,
-    "regra_nl": "Um «subkind» deve ter exatamente um provedor de identidade («kind» ou «collective») como ancestral direto ou indireto. Um «subkind» sem ancestral «kind» viola a boa-formação do modelo.",
+    "regra_nl": "Um «subkind» deve ter exatamente um provedor de identidade («kind» ou «collective») como ancestral direto ou indireto no recorte avaliado.",
     "formal": "∀ c: subkind(c) → ∃! k: kind_or_collective(k) ∧ k ∈ ancestors(c)",
     "erro_alvo": [
       "contradicao_estrutural"
     ],
-    "exemplo_violacao": "Afirmar que 'Functional Requirement' (subkind) não tem 'Requirement' (kind) como ancestral — viola R7b.",
+    "exemplo_violacao": "Afirmar que 'Functional Requirement' (subkind) não tem nenhum provedor de identidade como ancestral — viola R7b.",
     "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)"
   },
   {
@@ -233,15 +236,13 @@
   {
     "id": "R7d",
     "tipo": "estrutural_ufo",
-    "relacao": "Invariante de anti-rigidez relacional: role depende de relação fundante",
+    "relacao": "Dependência relacional de um papel",
     "relacao_id": null,
-    "regra_nl": "Um «role» existe apenas em uma condição relacional: uma instância de um «role» especializa um supertipo rígido (ex.: 'Stakeholder') e deve participar da relação que o fundamenta (ex.: 'Requirements Stakeholder' depende de participação em 'got from', 'interested in' ou 'inheres in' com 'Stakeholder Intention'/'Stakeholder Belief'; 'Requirements Engineer' depende de 'responsible for' com 'Requirement Document'). Afirmar a existência de uma instância de «role» sem qualquer relação fundante viola R7d.",
-    "formal": "∀ x: role(x) → ∃ r: fundamenta(r, x)",
+    "regra_nl": "Um tipo «role» é anti-rígido e depende de uma condição relacional. Negar toda condição relacional para o exercício de um papel é uma contradição. A especialização de Stakeholder por Requirements Engineer ou Requirements Stakeholder classifica o mesmo indivíduo e não exige outra pessoa. Não deduza um vínculo específico obrigatório apenas do estereótipo. Avalie omissões pelas multiplicidades.",
+    "formal": "∀ T,x: role(T) ∧ instancia(x,T) → ∃ r: fundamentaExercicio(r,x,T)",
     "erro_alvo": [
-      "contradicao_estrutural",
-      "omissao"
+      "contradicao_estrutural"
     ],
-    "exemplo_violacao": "Afirmar que um 'Requirements Stakeholder' existe sem participar de 'got from', 'interested in' ou de intenções/crenças elicitadas — viola R7d.",
     "fonte": "Metamodelo OntoUML/UFO; estereótipos de Duarte et al. (2018)"
   },
   {
@@ -249,7 +250,7 @@
     "tipo": "estrutural_ufo",
     "relacao": "Invariante de partição: disjunção/rigidez entre especializações irmãs",
     "relacao_id": null,
-    "regra_nl": "Especializações que pertencem à mesma partição ({disjoint, complete} ou {disjoint, incomplete}) não podem sobrepor-se numa instância. Ex.: 'Simple Artifact' vs 'Composite Artifact' (partição mereológica); 'Information Item' vs 'Software Item' vs 'Document' (partição de natureza). Reforça R3 e R8 no nível estrutural do metamodelo.",
+    "regra_nl": "Uma instância não pode pertencer a duas subclasses do mesmo conjunto disjunto. A cobertura é independente da disjunção.",
     "formal": "∀ c1, c2: same_partition(c1, c2) ∧ disjoint(c1, c2) → ¬(∃ x: x ∈ c1 ∩ c2)",
     "erro_alvo": [
       "contradicao_estrutural",
@@ -263,7 +264,7 @@
     "tipo": "disjuncao_completude",
     "relacao": ":nature {disjoint, incomplete}",
     "relacao_id": "_X.taX6GAqACBBPh",
-    "regra_nl": "GeneralizationSet :nature {disjoint, incomplete} sobre Information Item, Software Item, Document: uma instância não pode pertencer a mais de uma subclasse.",
+    "regra_nl": "Cada Artifact pertence a no máximo uma destas subclasses disjuntas: Information Item, Software Item, Document. Requirement Artifact é subtipo de Information Item. Requirement Document é subtipo de Document.",
     "formal": "disjoint=True; complete=False; filhos=['Information Item', 'Software Item', 'Document']",
     "erro_alvo": [
       "contradicao_disjuncao"

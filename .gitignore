@@ -21,3 +21,6 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# Rodadas locais com prompts e respostas
+/runs/
+/data/results/chat_logs/

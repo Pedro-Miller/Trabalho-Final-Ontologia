@@ -1,5 +1,9 @@
 # Auditoria de User Stories com Apoio de Ontologias Fundamentadas em UFO
 
+A execução de referência pertence à `main` (`f699ba4`). Os resultados publicados descrevem as 15 histórias e os prompts daquela versão. O relatório Word, os gráficos e a análise qualitativa adicionados em `0a95d4b` documentam essa rodada. A versão de desenvolvimento usa 24 histórias e exige nova execução para medir seu desempenho.
+
+Veja a [revisão das mudanças e decisões metodológicas](REVISAO.md).
+
 ## Sumário
 - [Ontologia reutilizada](#ontologia-reutilizada)
 - [Estereótipos recuperados do artigo](#estereótipos-recuperados-do-artigo)
@@ -36,9 +40,9 @@ Exemplos: `Requirement` («kind», subtipo de `Goal`); `Functional Requirement` 
 ## Restrições extraídas do ReqON (R1–R6, R7a–R7e, R8)
 
 O script `scripts/extract_constraints.py` percorre `ontology.json` (pacote `/ReqON` e subpacotes `/ReqON/UFO-C`, `/ReqON/UFO-A`, `/ReqON/UFO-B`, `/ReqON/RSRO`, `/ReqON/GORO`), resolve nomes/IDs, lê dinamicamente cardinalidades/`aggregationKind`/`isDerived` e gera:
-- `data/restricoes.json`: **12 regras** (R1–R6 curadas com metadados lidos do JSON, R3 e R8 extraídas de `GeneralizationSet`, e R7a–R7e meta-regras do metamodelo UFO);
+- `data/restricoes.json`: **12 regras** (R1, R2, R4, R5 e R6 com verbos curados e limites gerados nas duas direções, R3 e R8 extraídas de `GeneralizationSet`, e R7a–R7e meta-regras do metamodelo UFO);
 - `data/restricoes_full.json`: catálogo com **41 relações canônicas** (todas com exatamente 2 pontas válidas);
-- `data/estereotipos_reqon.json`: mapeamento de estereótipos UFO das 16 classes-âncora (do artigo).
+- `data/estereotipos_reqon.json`: entrada manual com os estereótipos UFO das 16 classes-âncora (do artigo).
 
 ### Regras de cardinalidade e obrigatoriedade
 | ID | Classe / Relação ReqON | Regra em Linguagem Natural | Tipo de Erro Alvo |
@@ -61,7 +65,7 @@ O script `scripts/extract_constraints.py` percorre `ontology.json` (pacote `/Req
 | **R7a** | Um `«kind»` não pode ser supertipo de outro `«kind»`. | "`Stakeholder` (kind) é supertipo de `Requirement` (kind)". |
 | **R7b** | Um `«subkind»` deve ter exatamente um provedor de identidade (`«kind»`/`«collective»`) como ancestral. | "`Functional Requirement` (subkind) não tem `Requirement` (kind) como ancestral". |
 | **R7c** | Tipo anti-rígido (`«role»`, `«phase»`) não pode ser supertipo de tipo rígido. | "`Requirements Engineer` (role) é supertipo de `Stakeholder` (kind)". |
-| **R7d** | Um `«role»` especializa um supertipo rígido e depende de relação fundante (anti-rigidez relacional). | "`Requirements Stakeholder` existe sem participar de `got from`, `interested in` ou de intenções/crenças elicitadas". |
+| **R7d** | O exercício de um papel depende de uma condição relacional. | Um papel declarado independente de toda relação. |
 | **R7e** | Especializações da mesma partição disjunta não podem sobrepor-se numa instância. | "`Simple Artifact` e `Composite Artifact` na mesma instância; `Information Item` e `Document` na mesma instância" (reforça R3/R8). |
 
 ---
@@ -86,13 +90,11 @@ O script `scripts/extract_constraints.py` percorre `ontology.json` (pacote `/Req
 1. Extração de restrições (`scripts/extract_constraints.py`) → `data/restricoes.json` (12 regras) + `data/restricoes_full.json` (41 relações canônicas)
 2. Montagem do bloco de restrições (`scripts/build_restrictions_block.py`) → `data/restrictions_block.txt`
 3. Prompts baseline e augmented (`prompts/baseline.txt`, `prompts/augmented.txt`)
-4. Dataset de referência com ground truth (`data/user_stories.json`, 15 casos) e dataset estendido (`data/user_stories_extended.json`, 19 casos cobrindo também `R7b`, `R7e`, `R5` inversa e caso adversarial em português natural)
-5. Execução (`scripts/run_audit.py`) → `data/results/results_raw.json` (com header `x-goog-api-key`, validação de schema JSON, latência e contagem de tentativas)
-6. Avaliação formal (`scripts/evaluate.py`) → `data/results/metrics.json`
-7. Análise qualitativa (`scripts/analyze_errors.py`) → `data/results/qualitative_analysis.md`
-8. Geração de figuras (`scripts/generate_figures.py`) → `report/figures/*.png`
-9. Geração do relatório DOCX (`scripts/build_report_docx.py`) → `report/Relatorio_Auditoria_User_Stories_UFO.docx`
-10. Auditoria interativa (`scripts/chat_audit.py`) → `data/results/chat_logs/`
+4. Dataset de referência com ground truth (`data/user_stories.json`, 15 casos) e dataset estendido (`data/user_stories_extended.json`, 24 casos cobrindo também `R7b`, `R7e`, `R5` inversa e caso adversarial em português natural)
+5. Execução (`scripts/run_audit.py`) → `runs/v2/manifest.json` e `runs/v2/results_raw.json`
+6. Avaliação (`scripts/evaluate.py --run-dir runs/v2`) → `runs/v2/metrics.json`
+7. Análise qualitativa, figuras e gerador de DOCX permanecem específicos da rodada histórica.
+8. Auditoria interativa (`scripts/chat_audit.py`) → `data/results/chat_logs/`
 
 ---
 
@@ -100,7 +102,7 @@ O script `scripts/extract_constraints.py` percorre `ontology.json` (pacote `/Req
 
 - **Modelo utilizado:** `gemini-3.5-flash-lite` (Google AI Studio, endpoint `v1beta/models/{model}:generateContent`).
 - **Motivo da escolha:** `gemini-2.0-flash` foi descontinuado (HTTP 404); `gemini-3.8-flash` apresentou HTTP 503 recorrente durante os testes; `gemini-3.5-flash-lite` respondeu de forma estável (2 retries recuperaram HTTP 503 durante o run de referência).
-- **Decodificação:** `temperature=0.0` e `responseMimeType="application/json"` — saída JSON estrita e determinística.
+- **Decodificação:** `temperature=0.0` e `responseMimeType="application/json"` — solicitação de JSON com baixa variabilidade, sem garantia de determinismo.
 - **Retry:** backoff de `[2, 5, 10, 20]` s para HTTP 503/429/500 e erros de rede; **1 tentativa inicial + até 4 retries (máx. 5 tentativas por chamada)**.
 - **Delay entre chamadas:** 4,5 s (free tier ≈ 15 RPM), sem espera após a última chamada.
 - **Reprodutibilidade e segurança:** `scripts/run_audit.py` faz resume automático via `results_raw.json`, envia a chave pelo header `x-goog-api-key`, valida o schema JSON e não sobrescreve arquivos corrompidos.
@@ -127,7 +129,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 | `estrutural_ufo` | US-13..15 | Violações de invariantes UFO (`R7a`, `R7c`, `R7d`). |
 
 - **Nota sobre `US-10`:** viola simultaneamente `R3` e `R8` por herança direta dos dois eixos; o *ground truth* aceita ambos em `ground_truth.restricoes_aceitas`.
-- **Dataset estendido (`data/user_stories_extended.json`):** adiciona `US-16` (`R7b`), `US-17` (`R7e`), `US-18` (`R5` inversa) e `US-19` (caso válido parafraseado/adversarial), além de refinar a redação de `US-15` conforme a revisão ontológica de `R7d`.
+- **Dataset estendido** — US-15 isola a dependência relacional. US-16 a US-19 cobrem identidade, disjunção, interesse inverso e paráfrase. US-20 a US-24 testam negação, opcionalidade, cobertura e um papel válido.
 
 ---
 
@@ -145,8 +147,10 @@ Execução em 15/12/2026: **30 chamadas** (15 histórias × 2 condições), **30
 | Métrica | Baseline | Augmented |
 |---|---:|---:|
 | Acurácia de `status` (15) | 7/15 (46,7%) | **15/15 (100,0%)** |
-| Identificação de `restricao_violada` (11 violações) | 0/11 (0,0% — *por design*) | **11/11 (100,0%)** |
-| Acerto estrito (`status` + `restricao_violada`, 15) | 4/15 (26,7%) | **15/15 (100,0%)** |
+| Identificação de `restricao_violada` (11 violações) | Não aplicável | **11/11 (100,0%)** |
+| Acerto estrito (`status` + `restricao_violada`, 15) | Não aplicável | **15/15 (100,0%)** |
+| Acurácia balanceada de status | 63,6% | 100% |
+| Entidade nos quatro casos de omissão | 0/4 | 4/4 |
 | Acurácia de `tipo_erro` (15) | 7/15 (46,7%) | **14/15 (93,3%)** |
 | Acurácia de `entidade_faltante` (15) | 11/15 (73,3%) | **14/15 (93,3%)** |
 
@@ -157,34 +161,24 @@ Execução em 15/12/2026: **30 chamadas** (15 histórias × 2 condições), **30
 ## Como reproduzir
 
 ```bash
-# 0) Instalar dependências opcionais (para figuras e DOCX)
-pip install -r requirements.txt
-
-# 1) Configurar credenciais (.env não versionado)
-cp .env.example .env
-
-# 2) Extrair restrições do ReqON (41 relações canônicas + 12 regras)
+# Verificação local em Python 3.10+, sem chave
 python scripts/extract_constraints.py
-
-# 3) Montar bloco de restrições (opcional; run_audit importa internamente)
 python scripts/build_restrictions_block.py
+python scripts/run_audit.py --dry-run
+python -m unittest discover -s tests -v
 
-# 4) Executar auditoria (30 chamadas, resume automático) — exige GEMINI_API_KEY
-python scripts/run_audit.py
-
-# 5) Avaliar métricas formais
+# Reavaliar a main sem alterar data/results
 python scripts/evaluate.py
 
-# 6) Gerar análise qualitativa
-python scripts/analyze_errors.py
+# Nova rodada com credenciais configuradas (48 chamadas planejadas)
+python scripts/run_audit.py --dataset data/user_stories_extended.json --run-dir runs/v2
+python scripts/evaluate.py --run-dir runs/v2
 
-# 7) Gerar figuras e relatório final em DOCX
-python scripts/generate_figures.py
-python scripts/build_report_docx.py
-
-# 8) Auditoria interativa (opcional — exige GEMINI_API_KEY)
+# Chat opcional
 python scripts/chat_audit.py US-05
 ```
+
+A reavaliação histórica grava em `runs/reference/metrics.json`. O manifesto das novas rodadas congela histórias, gabaritos, modelo, parâmetros e prompts renderizados. Somente o texto da história entra no prompt de cada caso. Para trocar a configuração, escolha outra pasta. Uma execução parcial pode ser retomada com o mesmo comando. Guarde a pasta da rodada usada na entrega, pois `runs/` é local e ignorada pelo Git.
 
 ---
 
@@ -202,7 +196,7 @@ Trabalho-Final-Ontologia/
 │   ├── restricoes_full.json           # 41 relações canônicas do ReqON
 │   ├── estereotipos_reqon.json        # 16 classes-âncora com estereótipos do artigo
 │   ├── user_stories.json              # 15 histórias de referência (ground truth)
-│   ├── user_stories_extended.json     # 19 histórias (inclui R7b, R7e, R5 inversa e caso adversarial)
+│   ├── user_stories_extended.json     # 24 histórias (inclui R7b, R7e, R5 inversa e caso adversarial)
 │   ├── restrictions_block.txt         # bloco pronto para {restrictions_block}
 │   └── results/
 │       ├── results_raw.json           # 30 entradas (execução de referência 15/12/2026)

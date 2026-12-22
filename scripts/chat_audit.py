@@ -82,7 +82,6 @@ def build_system_prompt(restrictions_block: str, story_obj: dict) -> str:
         "pergunta sair do escopo das restrições abaixo.\n\n"
         f"Restrições do ReqON:\n{restrictions_block}\n\n"
         f"História em foco ({story_obj['id']}):\n{story_obj['story']}\n"
-        f"Ground truth de referência: {json.dumps(story_obj['ground_truth'], ensure_ascii=False)}"
     )
 
 
@@ -92,7 +91,7 @@ def main():
     )
     parser.add_argument(
         "story_id",
-        help="ID da história em data/user_stories.json (ex.: US-05, US-12, US-15).",
+        help="ID da história em data/user_stories_extended.json (ex.: US-05, US-12, US-15).",
     )
     parser.add_argument(
         "--stories",
@@ -111,7 +110,8 @@ def main():
             f"Disponíveis: {available}"
         )
 
-    load_env(ENV_PATH)
+    if ENV_PATH.exists():
+        load_env(ENV_PATH)
     api_key = os.environ.get("GEMINI_API_KEY")
     model = os.environ.get("GEMINI_MODEL")
     if not api_key or not model:

@@ -5,9 +5,10 @@ Uso:
     python3 scripts/run_audit.py           # roda tudo (resume automático)
     python3 scripts/run_audit.py 4         # roda só 4 chamadas novas (teste)
 
-Saída: data/results/results_raw.json
+Saída: runs/<nome>/results_raw.json
 """
 
+import argparse
 import json
 import os
 import re
@@ -27,11 +28,11 @@ from build_restrictions_block import build_restrictions_block  # noqa: E402
 
 # --- Configuração ---
 ENV_PATH = REPO_ROOT / ".env"
-STORIES_PATH = REPO_ROOT / "data" / "user_stories.json"
+STORIES_PATH = REPO_ROOT / "data" / "user_stories_extended.json"
 RESTRICTIONS_PATH = REPO_ROOT / "data" / "restricoes.json"
 PROMPT_BASELINE = REPO_ROOT / "prompts" / "baseline.txt"
 PROMPT_AUGMENTED = REPO_ROOT / "prompts" / "augmented.txt"
-RESULTS_PATH = REPO_ROOT / "data" / "results" / "results_raw.json"
+GENERATION = {"temperature": 0.0, "responseMimeType": "application/json"}
 
 DELAY_BETWEEN_CALLS = 4.5  # segundos (free tier ~15 RPM)
 MAX_RETRIES = 4  # 1 tentativa inicial + até 4 retries = máx. 5 tentativas por chamada
@@ -74,10 +75,7 @@ def call_gemini(prompt: str, model: str, api_key: str) -> dict:
     url = f"{API_BASE}/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.0,
-            "responseMimeType": "application/json",
-        },
+        "generationConfig": GENERATION,
     }
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -134,11 +132,11 @@ def validate_audit_schema(parsed, condition: str = "augmented"):
             errors.append(f"chave obrigatória ausente: {key}")
 
     status = parsed.get("status")
-    if status not in VALID_STATUS:
+    if not isinstance(status, str) or status not in VALID_STATUS:
         errors.append(f"status inválido: {status!r}")
 
     tipo_erro = parsed.get("tipo_erro")
-    if tipo_erro not in VALID_TIPO_ERRO:
+    if not isinstance(tipo_erro, str) or tipo_erro not in VALID_TIPO_ERRO:
         errors.append(f"tipo_erro inválido: {tipo_erro!r}")
 
     restr = parsed.get("restricao_violada")
@@ -146,7 +144,7 @@ def validate_audit_schema(parsed, condition: str = "augmented"):
         if restr is not None:
             errors.append(f"baseline deve retornar restricao_violada=null (recebeu {restr!r})")
     else:
-        if restr is not None and restr not in VALID_RULES:
+        if restr is not None and (not isinstance(restr, str) or restr not in VALID_RULES):
             errors.append(f"restricao_violada inválida: {restr!r}")
 
     if "entidade_faltante" in parsed and parsed["entidade_faltante"] is not None:
@@ -156,64 +154,92 @@ def validate_audit_schema(parsed, condition: str = "augmented"):
     if "justificativa" in parsed and not isinstance(parsed["justificativa"], str):
         errors.append("justificativa deve ser string")
 
+    if (status == "valido") != (tipo_erro == "nenhum"):
+        errors.append("status e tipo_erro incompatíveis")
+    if condition == "augmented" and (status == "violacao") != (restr is not None):
+        errors.append("ID obrigatório somente nas violações com contexto")
+    if tipo_erro != "omissao" and parsed.get("entidade_faltante") is not None:
+        errors.append("entidade_faltante fora de omissão")
     return len(errors) == 0, errors
 
 
-def load_results() -> list:
-    if not RESULTS_PATH.exists():
+def load_results(path: Path) -> list:
+    if not path.exists():
         return []
     try:
-        data = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise SystemExit(
-            f"[ERRO] {RESULTS_PATH} está corrompido ({exc}). "
+            f"[ERRO] {path} está corrompido ({exc}). "
             "Corrija ou faça backup do arquivo antes de rodar novamente para evitar perda de dados."
         ) from exc
     if not isinstance(data, list):
-        raise SystemExit(f"[ERRO] {RESULTS_PATH} deveria conter uma lista JSON.")
+        raise SystemExit(f"[ERRO] {path} deveria conter uma lista JSON.")
     return data
 
 
-def save_results(entries: list) -> None:
-    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = RESULTS_PATH.with_suffix(".json.tmp")
+def save_results(path: Path, entries: list) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(RESULTS_PATH)
+    tmp.replace(path)
 
 
 def run():
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else None
-
-    load_env(ENV_PATH)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("limit", type=int, nargs="?")
+    parser.add_argument("--dataset", type=Path, default=STORIES_PATH)
+    parser.add_argument("--run-dir", type=Path, default=REPO_ROOT / "runs" / "v2")
+    parser.add_argument("--dry-run", action="store_true", help="Verifica prompts sem acessar a API")
+    args = parser.parse_args()
+    limit = args.limit
+    if ENV_PATH.exists():
+        load_env(ENV_PATH)
     api_key = os.environ.get("GEMINI_API_KEY")
     model = os.environ.get("GEMINI_MODEL")
-    if not api_key or not model:
-        raise SystemExit("[ERRO] GEMINI_API_KEY e GEMINI_MODEL precisam estar no .env.")
-
-    historias = json.loads(STORIES_PATH.read_text(encoding="utf-8"))
+    historias = json.loads(args.dataset.read_text(encoding="utf-8"))
+    if not historias or len({h["id"] for h in historias}) != len(historias):
+        parser.error("Dataset vazio ou IDs repetidos")
     regras = json.loads(RESTRICTIONS_PATH.read_text(encoding="utf-8"))
     prompt_baseline = PROMPT_BASELINE.read_text(encoding="utf-8")
     prompt_augmented_tpl = PROMPT_AUGMENTED.read_text(encoding="utf-8")
     restrictions_block = build_restrictions_block(regras)
 
-    all_entries = load_results()
-    seen = {(e.get("story_id"), e.get("condition")) for e in all_entries}
-
-    pending = []
+    plans = []
     for h in historias:
         for condition, tpl in [("baseline", prompt_baseline), ("augmented", prompt_augmented_tpl)]:
-            if (h["id"], condition) in seen:
-                print(f"[SKIP] {h['id']} / {condition} já existe.")
-                continue
-            pending.append((h, condition, tpl))
+            prompt = tpl.replace("{restrictions_block}", restrictions_block).replace("{story}", h["story"])
+            plans.append((h, condition, prompt))
+    if args.dry_run:
+        print(f"{len(historias)} histórias, {len(plans)} prompts, nenhuma chamada.")
+        return
+    if not api_key or not model:
+        parser.error("Defina GEMINI_API_KEY e GEMINI_MODEL no ambiente ou .env.")
+    path = args.run_dir / "results_raw.json"
+    manifest = args.run_dir / "manifest.json"
+    config = {
+        "model": model, "generation": GENERATION, "stories": historias,
+        "prompts": [{"story_id": h["id"], "condition": c, "text": t} for h, c, t in plans],
+    }
+    args.run_dir.mkdir(parents=True, exist_ok=True)
+    if manifest.exists():
+        if json.loads(manifest.read_text(encoding="utf-8")) != config:
+            parser.error("Configuração alterada. Escolha outro --run-dir.")
+    elif path.exists():
+        parser.error("Resultados sem manifesto. Escolha outro --run-dir.")
+    else:
+        manifest.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+    all_entries = load_results(path)
+    seen = {(e["story_id"], e["condition"]) for e in all_entries
+            if e.get("schema_ok") and e.get("parse_ok") and not e.get("error")}
+    pending = [(h, c, t) for h, c, t in plans if (h["id"], c) not in seen]
 
     if limit is not None:
         pending = pending[:limit]
 
-    for idx, (h, condition, tpl) in enumerate(pending):
+    for idx, (h, condition, prompt) in enumerate(pending):
         sid = h["id"]
         story = h["story"]
-        prompt = tpl.replace("{story}", story).replace("{restrictions_block}", restrictions_block)
         print(f"[CALL {idx + 1}/{len(pending)}] {sid} / {condition} ...")
 
         attempt = 0
@@ -304,9 +330,9 @@ def run():
                 "error": None,
             }
 
+        all_entries = [e for e in all_entries if (e["story_id"], e["condition"]) != (sid, condition)]
         all_entries.append(entry)
-        seen.add((sid, condition))
-        save_results(all_entries)
+        save_results(path, all_entries)
         print(
             f"  [OK] parse_ok={entry['parse_ok']} schema_ok={entry['schema_ok']} "
             f"attempts={entry['attempts']} latency_ms={entry['latency_ms']} tokens={entry['tokens']}"
@@ -316,12 +342,12 @@ def run():
         if idx < len(pending) - 1:
             time.sleep(DELAY_BETWEEN_CALLS)
 
-    _summary(all_entries)
+    _summary(all_entries, path)
 
 
-def _summary(entries: list) -> None:
+def _summary(entries: list, path: Path) -> None:
     print("\n" + "=" * 60)
-    print(f"Total em {RESULTS_PATH}: {len(entries)}")
+    print(f"Total em {path}: {len(entries)}")
     ok = sum(1 for e in entries if e.get("parse_ok"))
     schema_ok = sum(1 for e in entries if e.get("schema_ok", e.get("parse_ok")))
     err = sum(1 for e in entries if e.get("error"))

@@ -18,19 +18,8 @@ OUTPUT_PATH = REPO_ROOT / "data" / "restrictions_block.txt"
 
 
 def format_rule(r: dict) -> str:
-    """Formata uma regra como 'ID: regra_nl'.
-
-    Inclui o exemplo de violação quando existir (útil para R7a–R7e).
-    """
-    rid = r["id"]
-    nl = (r.get("regra_nl") or "").strip()
-    linha = f"{rid}: {nl}"
-
-    exemplo = r.get("exemplo_violacao")
-    if exemplo:
-        linha += f" Exemplo de violação: {exemplo}"
-
-    return linha
+    """Exclui exemplos curados para não antecipar os casos de teste."""
+    return f"{r['id']}: {r['regra_nl'].strip()}"
 
 
 def build_restrictions_block(regras: list) -> str:
