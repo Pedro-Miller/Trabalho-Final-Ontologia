@@ -1,8 +1,14 @@
 # Auditoria de User Stories com Apoio de Ontologias Fundamentadas em UFO
 
-A execução de referência pertence à `main` (`f699ba4`). Os resultados publicados descrevem as 15 histórias e os prompts daquela versão. O relatório Word, os gráficos e a análise qualitativa adicionados em `0a95d4b` documentam essa rodada. A segunda rodada usou 24 histórias e a terceira comparou quatro condições sobre esses mesmos textos. Consulte a seção de comparação controlada e o relatório v3 para os resultados atuais.
+[Artigo final em Word](report/Relatorio_Auditoria_User_Stories_UFO_v3.docx)
 
-Veja a [revisão das mudanças e decisões metodológicas](REVISAO.md).
+| Experimento | Implementação | Desenho | Artefatos |
+|---|---|---|---|
+| 1 · Viabilidade | Regras redigidas manualmente, commit `f699ba4` | 15 histórias, duas condições, 30 respostas | [Casos](data/user_stories.json) · [respostas](data/results/results_raw.json) · [métricas](data/results/metrics.json) |
+| 2 · Ampliação | Geração das multiplicidades a partir do ReqON | 24 histórias, duas condições, 48 respostas | [Entradas e resultados](runs/v2) · [relatório da rodada](report/Relatorio_Auditoria_User_Stories_UFO_v2.docx) |
+| 3 · Comparação controlada | Mesmo auditor, quatro formas de apresentar o contexto | 24 histórias, 96 decisões. A e C vêm do experimento 2. B e D acrescentam 48 respostas | [Consultas e respostas adicionais](runs/v3) · [métricas das quatro condições](runs/v3/metrics.json) |
+
+Para recalcular os resultados da entrega, execute `python scripts/evaluate.py --run-dir runs/v2` e `python scripts/controlled.py evaluate`. O comando `python scripts/build_report_v3.py` gera o artigo. Os scripts de coleta são necessários apenas para novas consultas.
 
 ## Sumário
 - [Ontologia reutilizada](#ontologia-reutilizada)
@@ -167,7 +173,7 @@ python scripts/build_restrictions_block.py
 python scripts/run_audit.py --dry-run
 python -m unittest discover -s tests -v
 
-# Reavaliar a main sem alterar data/results
+# Reavaliar o experimento inicial
 python scripts/evaluate.py
 
 # Nova rodada com credenciais configuradas (48 chamadas planejadas)
@@ -178,7 +184,7 @@ python scripts/evaluate.py --run-dir runs/v2
 python scripts/chat_audit.py US-05
 ```
 
-A reavaliação histórica grava em `runs/reference/metrics.json`. O manifesto das novas rodadas congela histórias, gabaritos, modelo, parâmetros e prompts renderizados. Somente o texto da história entra no prompt de cada caso. Para trocar a configuração, escolha outra pasta. Uma execução parcial pode ser retomada com o mesmo comando. Guarde a pasta da rodada usada na entrega, pois `runs/` é local e ignorada pelo Git.
+A reavaliação histórica grava em `runs/reference/metrics.json`. O manifesto das novas rodadas congela histórias, gabaritos, modelo, parâmetros e prompts renderizados. Somente o texto da história entra no prompt de cada caso. Para trocar a configuração, escolha outra pasta. Uma execução parcial pode ser retomada com o mesmo comando. Os registros finais de v2 e v3 acompanham a entrega.
 
 ---
 
@@ -195,7 +201,7 @@ A partir da raiz do projeto, com a rodada v2 completa:
 
 O primeiro comando compara as histórias, os parâmetros e todos os prompts de A e C. O segundo usa a API para os pares pendentes de B e D, alternando a ordem por história. Os dois últimos são locais. A geração do Word requer python-docx, Pillow, as fontes Calibri e o Word original da pasta report como modelo. O texto analítico do gerador descreve os resultados observados e precisa de revisão se as respostas mudarem.
 
-Os manifestos e as respostas ficam em runs/, fora do Git. Para transportar o experimento, preserve as pastas v2 e v3 com manifest.json, results_raw.json e metrics.json. Em um clone sem esses arquivos, executar novamente as consultas pode produzir resultados diferentes.
+Cada pasta publicada inclui o manifesto, as respostas finais e as métricas. Para testar outra configuração, use uma nova pasta de execução.
 
 ### Consumo de tokens na auditoria
 

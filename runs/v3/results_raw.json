@@ -1,0 +1,1554 @@
+[
+  {
+    "story_id": "US-01",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:51:50.078125+00:00",
+    "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-01, que contém o Requirement Artifact RA-01. O RA-01 descreve exatamente 1 Requirement RQ-01. O RQ-01 foi obtido do Requirements Stakeholder Bruno. O Requirements Stakeholder Bruno demonstra interesse pelo Requirement Artifact RA-01.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R1\",\n  \"entidade_faltante\": \"Requirements Engineer\",\n  \"justificativa\": \"A regra R1 determina que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. No texto, Ana é citada como responsável pelo documento DR-01, mas não há menção explícita de que Ana possua o papel/tipo Requirements Engineer (apenas seu nome, sem a qualificação formal exigida pela ontologia).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer",
+      "justificativa": "A regra R1 determina que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. No texto, Ana é citada como responsável pelo documento DR-01, mas não há menção explícita de que Ana possua o papel/tipo Requirements Engineer (apenas seu nome, sem a qualificação formal exigida pela ontologia)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 821,
+      "candidates": 129,
+      "total": 950
+    },
+    "attempts": 1,
+    "latency_ms": 1250,
+    "error": null
+  },
+  {
+    "story_id": "US-01",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:51:56.115920+00:00",
+    "story": "O Requirements Engineer Ana é responsável pelo Requirement Document DR-01, que contém o Requirement Artifact RA-01. O RA-01 descreve exatamente 1 Requirement RQ-01. O RQ-01 foi obtido do Requirements Stakeholder Bruno. O Requirements Stakeholder Bruno demonstra interesse pelo Requirement Artifact RA-01.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"valido\",\n  \"tipo_erro\": \"nenhum\",\n  \"restricao_violada\": null,\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Todos os vínculos e cardinalidades exigidos pelas regras R1 a R8 são respeitados na história: Ana é responsável por DR-01, DR-01 contém RA-01, RA-01 descreve RQ-01, RQ-01 foi obtido de Bruno, e Bruno demonstra interesse por RA-01.\"\n}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "Todos os vínculos e cardinalidades exigidos pelas regras R1 a R8 são respeitados na história: Ana é responsável por DR-01, DR-01 contém RA-01, RA-01 descreve RQ-01, RQ-01 foi obtido de Bruno, e Bruno demonstra interesse por RA-01."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1126,
+      "candidates": 125,
+      "total": 1251
+    },
+    "attempts": 1,
+    "latency_ms": 1531,
+    "error": null
+  },
+  {
+    "story_id": "US-02",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:04.950046+00:00",
+    "story": "O Requirements Engineer Carlos é responsável pelo Requirement Document DR-02. O DR-02 contém o Requirement Artifact RA-02, que descreve exatamente 1 Requirement RQ-02. O Requirement RQ-02 foi obtido do Requirements Stakeholder Pedro. O Requirements Stakeholder Pedro demonstra interesse pelo Requirement Artifact RA-02.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"valido\",\n  \"tipo_erro\": \"nenhum\",\n  \"restricao_violada\": null,\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Todas as restrições aplicáveis foram respeitadas: Carlos é responsável por DR-02 (R1), RQ-02 é obtido de Pedro (R2), RA-02 descreve RQ-02 (R4), Pedro demonstra interesse em RA-02 (R5), e DR-02 contém RA-02 (R6).\"\n}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "Todas as restrições aplicáveis foram respeitadas: Carlos é responsável por DR-02 (R1), RQ-02 é obtido de Pedro (R2), RA-02 descreve RQ-02 (R4), Pedro demonstra interesse em RA-02 (R5), e DR-02 contém RA-02 (R6)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1127,
+      "candidates": 130,
+      "total": 1257
+    },
+    "attempts": 2,
+    "latency_ms": 4328,
+    "error": null
+  },
+  {
+    "story_id": "US-02",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:10.303063+00:00",
+    "story": "O Requirements Engineer Carlos é responsável pelo Requirement Document DR-02. O DR-02 contém o Requirement Artifact RA-02, que descreve exatamente 1 Requirement RQ-02. O Requirement RQ-02 foi obtido do Requirements Stakeholder Pedro. O Requirements Stakeholder Pedro demonstra interesse pelo Requirement Artifact RA-02.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": \"Requirements Artifact\",\n  \"justificativa\": \"O Requirements Stakeholder Pedro é mencionado, mas o texto não afirma que ele demonstra interesse em pelo menos um Requirement Artifact (violação da segunda parte da regra R5).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirements Artifact",
+      "justificativa": "O Requirements Stakeholder Pedro é mencionado, mas o texto não afirma que ele demonstra interesse em pelo menos um Requirement Artifact (violação da segunda parte da regra R5)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 822,
+      "candidates": 93,
+      "total": 915
+    },
+    "attempts": 1,
+    "latency_ms": 828,
+    "error": null
+  },
+  {
+    "story_id": "US-03",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:30.733207+00:00",
+    "story": "A Requirements Engineer Joana é responsável pelo Requirement Document DR-03. O Requirement Document DR-03 contém o Requirement Artifact RA-03, que descreve exatamente 1 Requirement RQ-03. O Requirements Stakeholder Roberto forneceu o Requirement RQ-03 e demonstra interesse pelo Requirement Artifact RA-03.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"valido\",\n  \"tipo_erro\": \"nenhum\",\n  \"restricao_violada\": null,\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A história atende a todas as regras do recorte do ReqON e metarregras de UFO, incluindo a responsabilidade do documento, derivação e fornecimento do requisito, subdisjunções corretas de artefatos, descrição exata de um requisito pelo artefato, e a associação do stakeholder interessado.\"\n}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "A história atende a todas as regras do recorte do ReqON e metarregras de UFO, incluindo a responsabilidade do documento, derivação e fornecimento do requisito, subdisjunções corretas de artefatos, descrição exata de um requisito pelo artefato, e a associação do stakeholder interessado."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 819,
+      "candidates": 117,
+      "total": 936
+    },
+    "attempts": 2,
+    "latency_ms": 15922,
+    "error": null
+  },
+  {
+    "story_id": "US-03",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:41.120118+00:00",
+    "story": "A Requirements Engineer Joana é responsável pelo Requirement Document DR-03. O Requirement Document DR-03 contém o Requirement Artifact RA-03, que descreve exatamente 1 Requirement RQ-03. O Requirements Stakeholder Roberto forneceu o Requirement RQ-03 e demonstra interesse pelo Requirement Artifact RA-03.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"valido\",\n  \"tipo_erro\": \"nenhum\",\n  \"restricao_violada\": null,\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A Requirements Engineer Joana é responsável por DR-03 (R1), o documento contém RA-03 (R6), RA-03 descreve RQ-03 (R4), RQ-03 foi obtido de Roberto (R2) e Roberto demonstra interesse em RA-03 (R5). Todas as multiplicidades e restrições do recorte foram respeitadas.\"\n}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "A Requirements Engineer Joana é responsável por DR-03 (R1), o documento contém RA-03 (R6), RA-03 descreve RQ-03 (R4), RQ-03 foi obtido de Roberto (R2) e Roberto demonstra interesse em RA-03 (R5). Todas as multiplicidades e restrições do recorte foram respeitadas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1124,
+      "candidates": 135,
+      "total": 1259
+    },
+    "attempts": 2,
+    "latency_ms": 5891,
+    "error": null
+  },
+  {
+    "story_id": "US-04",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:47.315774+00:00",
+    "story": "O Requirements Engineer Marcos é responsável pelo Requirement Document DR-04, que contém o Requirement Artifact RA-04. O RA-04 descreve exatamente 1 Requirement RQ-04. O Requirements Stakeholder Luiza originou o Requirement RQ-04 e tem interesse no Requirement Artifact RA-04.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\"status\":\"valido\",\"tipo_erro\":\"nenhum\",\"restricao_violada\":null,\"entidade_faltante\":null,\"justificativa\":\"Todas as regras e multiplicidades do recorte foram respeitadas pelos elementos citados na história.\"}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "Todas as regras e multiplicidades do recorte foram respeitadas pelos elementos citados na história."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1122,
+      "candidates": 53,
+      "total": 1175
+    },
+    "attempts": 1,
+    "latency_ms": 1687,
+    "error": null
+  },
+  {
+    "story_id": "US-04",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:52:57.982141+00:00",
+    "story": "O Requirements Engineer Marcos é responsável pelo Requirement Document DR-04, que contém o Requirement Artifact RA-04. O RA-04 descreve exatamente 1 Requirement RQ-04. O Requirements Stakeholder Luiza originou o Requirement RQ-04 e tem interesse no Requirement Artifact RA-04.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R2\",\n  \"entidade_faltante\": \"Requirements Stakeholder\",\n  \"justificativa\": \"O Requirement RQ-04 foi obtido apenas do Requirements Stakeholder Luiza, mas a regra R2 exige que todo Requirement seja obtido de pelo menos 1 Requirements Stakeholder através da relação derivada.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R2",
+      "entidade_faltante": "Requirements Stakeholder",
+      "justificativa": "O Requirement RQ-04 foi obtido apenas do Requirements Stakeholder Luiza, mas a regra R2 exige que todo Requirement seja obtido de pelo menos 1 Requirements Stakeholder através da relação derivada."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 817,
+      "candidates": 101,
+      "total": 918
+    },
+    "attempts": 1,
+    "latency_ms": 6172,
+    "error": null
+  },
+  {
+    "story_id": "US-05",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:04.666701+00:00",
+    "story": "O Requirement Document DR-05 contém o Requirement Artifact RA-05. O RA-05 descreve exatamente 1 Requirement RQ-05. O RQ-05 foi obtido do Requirements Stakeholder Maria. O Requirements Stakeholder Maria demonstra interesse pelo Requirement Artifact RA-05.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer"
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R1\",\n  \"entidade_faltante\": \"Requirements Engineer\",\n  \"justificativa\": \"O Requirement Document DR-05 não possui nenhum Requirements Engineer responsável associado, violando a regra R1.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer",
+      "justificativa": "O Requirement Document DR-05 não possui nenhum Requirements Engineer responsável associado, violando a regra R1."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 813,
+      "candidates": 81,
+      "total": 894
+    },
+    "attempts": 1,
+    "latency_ms": 2172,
+    "error": null
+  },
+  {
+    "story_id": "US-05",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:12.488010+00:00",
+    "story": "O Requirement Document DR-05 contém o Requirement Artifact RA-05. O RA-05 descreve exatamente 1 Requirement RQ-05. O RQ-05 foi obtido do Requirements Stakeholder Maria. O Requirements Stakeholder Maria demonstra interesse pelo Requirement Artifact RA-05.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer"
+    },
+    "raw_response": "{\"status\": \"violacao\", \"tipo_erro\": \"omissao\", \"restricao_violada\": \"R1\", \"entidade_faltante\": \"Requirements Engineer\", \"justificativa\": \"O Requirement Document DR-05 \\u00e9 mencionado, mas o texto omite o Requirements Engineer responsável por ele, violando a regra R1 que exige pelo menos 1 Requirements Engineer.\"}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer",
+      "justificativa": "O Requirement Document DR-05 é mencionado, mas o texto omite o Requirements Engineer responsável por ele, violando a regra R1 que exige pelo menos 1 Requirements Engineer."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1118,
+      "candidates": 88,
+      "total": 1206
+    },
+    "attempts": 1,
+    "latency_ms": 3312,
+    "error": null
+  },
+  {
+    "story_id": "US-06",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:18.119845+00:00",
+    "story": "O Requirements Engineer João é responsável pelo Requirement Document DR-06. O DR-06 contém o Requirement Artifact RA-06. O RA-06 descreve exatamente 1 Requirement RQ-06. O Requirements Stakeholder Beatriz demonstra interesse pelo Requirement Artifact RA-06.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R2",
+      "entidade_faltante": "Requirements Stakeholder"
+    },
+    "raw_response": "{\"status\":\"valido\",\"tipo_erro\":\"nenhum\",\"restricao_violada\":null,\"entidade_faltante\":null,\"justificativa\":\"Todas as regras e multiplicidades do recorte do ReqON foram atendidas na história: João é responsável pelo DR-06 (R1), DR-06 contém RA-06 (R6), RA-06 descreve RQ-06 (R4), e Beatriz demonstra interesse em RA-06 (R5).\"}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "Todas as regras e multiplicidades do recorte do ReqON foram atendidas na história: João é responsável pelo DR-06 (R1), DR-06 contém RA-06 (R6), RA-06 descreve RQ-06 (R4), e Beatriz demonstra interesse em RA-06 (R5)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1116,
+      "candidates": 103,
+      "total": 1219
+    },
+    "attempts": 1,
+    "latency_ms": 1141,
+    "error": null
+  },
+  {
+    "story_id": "US-06",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:23.364844+00:00",
+    "story": "O Requirements Engineer João é responsável pelo Requirement Document DR-06. O DR-06 contém o Requirement Artifact RA-06. O RA-06 descreve exatamente 1 Requirement RQ-06. O Requirements Stakeholder Beatriz demonstra interesse pelo Requirement Artifact RA-06.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R2",
+      "entidade_faltante": "Requirements Stakeholder"
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R2\",\n  \"entidade_faltante\": \"Requirements Stakeholder\",\n  \"justificativa\": \"O Requirement RQ-06 não menciona ter sido obtido de pelo menos 1 Requirements Stakeholder, violando a regra R2.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R2",
+      "entidade_faltante": "Requirements Stakeholder",
+      "justificativa": "O Requirement RQ-06 não menciona ter sido obtido de pelo menos 1 Requirements Stakeholder, violando a regra R2."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 811,
+      "candidates": 87,
+      "total": 898
+    },
+    "attempts": 1,
+    "latency_ms": 734,
+    "error": null
+  },
+  {
+    "story_id": "US-07",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:29.101071+00:00",
+    "story": "O Requirements Engineer Lucas é responsável pelo Requirement Document DR-07. O DR-07 contém o Requirement Artifact RA-07. O RA-07 descreve exatamente 1 Requirement RQ-07. O RQ-07 foi obtido do Requirements Stakeholder Ricardo.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirements Stakeholder"
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": \"Requirements Stakeholder\",\n  \"justificativa\": \"O Requirement Artifact RA-07 não possui Requirements Stakeholder interessado mencionado no texto, violando a regra R5.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirements Stakeholder",
+      "justificativa": "O Requirement Artifact RA-07 não possui Requirements Stakeholder interessado mencionado no texto, violando a regra R5."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 810,
+      "candidates": 84,
+      "total": 894
+    },
+    "attempts": 1,
+    "latency_ms": 1219,
+    "error": null
+  },
+  {
+    "story_id": "US-07",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:46.220784+00:00",
+    "story": "O Requirements Engineer Lucas é responsável pelo Requirement Document DR-07. O DR-07 contém o Requirement Artifact RA-07. O RA-07 descreve exatamente 1 Requirement RQ-07. O RQ-07 foi obtido do Requirements Stakeholder Ricardo.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirements Stakeholder"
+    },
+    "raw_response": "{\n  \"status\": \"valido\",\n  \"tipo_erro\": \"nenhum\",\n  \"restricao_violada\": null,\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Lucas é responsável por DR-07 (R1), DR-07 contém RA-07 (R6), RA-07 descreve RQ-07 (R4) e RQ-07 foi obtido de Ricardo (R2). Todas as multiplicidades mínimas e vínculos descritos cumprem as regras do recorte.\"\n}",
+    "parsed": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null,
+      "justificativa": "Lucas é responsável por DR-07 (R1), DR-07 contém RA-07 (R6), RA-07 descreve RQ-07 (R4) e RQ-07 foi obtido de Ricardo (R2). Todas as multiplicidades mínimas e vínculos descritos cumprem as regras do recorte."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1115,
+      "candidates": 123,
+      "total": 1238
+    },
+    "attempts": 2,
+    "latency_ms": 12610,
+    "error": null
+  },
+  {
+    "story_id": "US-08",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:53:57.513639+00:00",
+    "story": "A Requirements Engineer Ana é responsável pelo Requirement Document DR-08. O texto não informa o conteúdo de DR-08.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R6",
+      "entidade_faltante": "Requirement Artifact"
+    },
+    "raw_response": "{\"status\":\"violacao\",\"tipo_erro\":\"omissao\",\"restricao_violada\":\"R6\",\"entidade_faltante\":\"Requirement Artifact\",\"justificativa\":\"O Requirement Document DR-08 foi citado, mas não contém nenhum Requirement Artifact exigido pela regra R6.\"}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R6",
+      "entidade_faltante": "Requirement Artifact",
+      "justificativa": "O Requirement Document DR-08 foi citado, mas não contém nenhum Requirement Artifact exigido pela regra R6."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1083,
+      "candidates": 60,
+      "total": 1143
+    },
+    "attempts": 2,
+    "latency_ms": 6796,
+    "error": null
+  },
+  {
+    "story_id": "US-08",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:09.828816+00:00",
+    "story": "A Requirements Engineer Ana é responsável pelo Requirement Document DR-08. O texto não informa o conteúdo de DR-08.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R6",
+      "entidade_faltante": "Requirement Artifact"
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R6\",\n  \"entidade_faltante\": \"Requirement Artifact\",\n  \"justificativa\": \"O Requirement Document DR-08 é mencionado, mas o texto não informa nenhum Requirement Artifact contido nele, violando a regra R6 que exige que todo Requirement Document contenha pelo menos 1 Requirement Artifact.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R6",
+      "entidade_faltante": "Requirement Artifact",
+      "justificativa": "O Requirement Document DR-08 é mencionado, mas o texto não informa nenhum Requirement Artifact contido nele, violando a regra R6 que exige que todo Requirement Document contenha pelo menos 1 Requirement Artifact."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 778,
+      "candidates": 101,
+      "total": 879
+    },
+    "attempts": 1,
+    "latency_ms": 7813,
+    "error": null
+  },
+  {
+    "story_id": "US-09",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:15.666196+00:00",
+    "story": "O Requirements Engineer Bruno é responsável pelo Requirement Document DR-09, que contém o Requirement Artifact RA-09. O Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b. Ambos os Requirements foram obtidos do Requirements Stakeholder Carla, que demonstra interesse pelo Requirement Artifact RA-09.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R4\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A regra R4 estabelece que todo Requirement Artifact deve descrever exatamente 1 Requirement, mas o texto afirma que o Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null,
+      "justificativa": "A regra R4 estabelece que todo Requirement Artifact deve descrever exatamente 1 Requirement, mas o texto afirma que o Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 824,
+      "candidates": 103,
+      "total": 927
+    },
+    "attempts": 1,
+    "latency_ms": 1344,
+    "error": null
+  },
+  {
+    "story_id": "US-09",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:21.064054+00:00",
+    "story": "O Requirements Engineer Bruno é responsável pelo Requirement Document DR-09, que contém o Requirement Artifact RA-09. O Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b. Ambos os Requirements foram obtidos do Requirements Stakeholder Carla, que demonstra interesse pelo Requirement Artifact RA-09.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R4\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A regra R4 estabelece que cada Requirement Artifact descreve exatamente 1 Requirement, mas o texto afirma que o Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null,
+      "justificativa": "A regra R4 estabelece que cada Requirement Artifact descreve exatamente 1 Requirement, mas o texto afirma que o Requirement Artifact RA-09 descreve simultaneamente os Requirements RQ-09a e RQ-09b."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1129,
+      "candidates": 102,
+      "total": 1231
+    },
+    "attempts": 1,
+    "latency_ms": 890,
+    "error": null
+  },
+  {
+    "story_id": "US-10",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:28.989990+00:00",
+    "story": "O Requirements Engineer Diego classificou a entidade E-10 simultaneamente como Requirement Artifact e como Requirement Document.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "restricoes_aceitas": [
+        "R3",
+        "R8"
+      ],
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R3\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A entidade E-10 foi classificada simultaneamente como Requirement Artifact (subtipo de Simple Artifact) e como Requirement Document (subtipo de Composite Artifact), mas R3 estabelece que Composite Artifact e Simple Artifact são subclasses disjuntas de Artifact.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "entidade_faltante": null,
+      "justificativa": "A entidade E-10 foi classificada simultaneamente como Requirement Artifact (subtipo de Simple Artifact) e como Requirement Document (subtipo de Composite Artifact), mas R3 estabelece que Composite Artifact e Simple Artifact são subclasses disjuntas de Artifact."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1079,
+      "candidates": 106,
+      "total": 1185
+    },
+    "attempts": 1,
+    "latency_ms": 3422,
+    "error": null
+  },
+  {
+    "story_id": "US-10",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:36.664119+00:00",
+    "story": "O Requirements Engineer Diego classificou a entidade E-10 simultaneamente como Requirement Artifact e como Requirement Document.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "restricoes_aceitas": [
+        "R3",
+        "R8"
+      ],
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R3\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A entidade E-10 foi classificada simultaneamente como Requirement Artifact (subtipo de Simple Artifact) e Requirement Document (subtipo de Composite Artifact), violando a disjunção entre Composite Artifact e Simple Artifact estabelecida em R3 e R8.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "entidade_faltante": null,
+      "justificativa": "A entidade E-10 foi classificada simultaneamente como Requirement Artifact (subtipo de Simple Artifact) e Requirement Document (subtipo de Composite Artifact), violando a disjunção entre Composite Artifact e Simple Artifact estabelecida em R3 e R8."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 774,
+      "candidates": 107,
+      "total": 881
+    },
+    "attempts": 1,
+    "latency_ms": 3156,
+    "error": null
+  },
+  {
+    "story_id": "US-11",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:44.796394+00:00",
+    "story": "A Requirements Engineer Eva é responsável pelos Requirement Documents DR-11a e DR-11b. O Requirement Artifact RA-11 descreve exatamente 1 Requirement RQ-11 e está contido simultaneamente em DR-11a e em DR-11b. O Requirement RQ-11 foi obtido do Requirements Stakeholder Fernanda, que também demonstra interesse pelo Requirement Artifact RA-11.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R6\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A regra R6 determina que um Requirement Artifact pertence a no máximo 1 Requirement Document, mas o texto afirma que o Requirement Artifact RA-11 'está contido simultaneamente em DR-11a e em DR-11b'.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null,
+      "justificativa": "A regra R6 determina que um Requirement Artifact pertence a no máximo 1 Requirement Document, mas o texto afirma que o Requirement Artifact RA-11 'está contido simultaneamente em DR-11a e em DR-11b'."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 837,
+      "candidates": 106,
+      "total": 943
+    },
+    "attempts": 1,
+    "latency_ms": 3610,
+    "error": null
+  },
+  {
+    "story_id": "US-11",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:50.430231+00:00",
+    "story": "A Requirements Engineer Eva é responsável pelos Requirement Documents DR-11a e DR-11b. O Requirement Artifact RA-11 descreve exatamente 1 Requirement RQ-11 e está contido simultaneamente em DR-11a e em DR-11b. O Requirement RQ-11 foi obtido do Requirements Stakeholder Fernanda, que também demonstra interesse pelo Requirement Artifact RA-11.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R6\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O Requirement Artifact RA-11 está contido simultaneamente em DR-11a e em DR-11b, violando a regra R6 que estabelece que cada Requirement Artifact pertence a no máximo 1 (inclusive zero) Requirement Document.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null,
+      "justificativa": "O Requirement Artifact RA-11 está contido simultaneamente em DR-11a e em DR-11b, violando a regra R6 que estabelece que cada Requirement Artifact pertence a no máximo 1 (inclusive zero) Requirement Document."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1142,
+      "candidates": 107,
+      "total": 1249
+    },
+    "attempts": 1,
+    "latency_ms": 1125,
+    "error": null
+  },
+  {
+    "story_id": "US-12",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:54:56.337689+00:00",
+    "story": "Uma entidade E-12 foi classificada simultaneamente como Information Item e como Document.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R8",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R8\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A entidade E-12 foi classificada simultaneamente como Information Item e Document, violando a regra R8 que estabelece que as subclasses Information Item e Document são disjuntas.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R8",
+      "entidade_faltante": null,
+      "justificativa": "A entidade E-12 foi classificada simultaneamente como Information Item e Document, violando a regra R8 que estabelece que as subclasses Information Item e Document são disjuntas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1075,
+      "candidates": 93,
+      "total": 1168
+    },
+    "attempts": 1,
+    "latency_ms": 1407,
+    "error": null
+  },
+  {
+    "story_id": "US-12",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:02.118388+00:00",
+    "story": "Uma entidade E-12 foi classificada simultaneamente como Information Item e como Document.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R8",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R8\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A entidade E-12 foi classificada simultaneamente como Information Item e como Document, violando a regra R8 que estipula que cada Artifact pertence a no máximo uma destas subclasses disjuntas.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R8",
+      "entidade_faltante": null,
+      "justificativa": "A entidade E-12 foi classificada simultaneamente como Information Item e como Document, violando a regra R8 que estipula que cada Artifact pertence a no máximo uma destas subclasses disjuntas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 770,
+      "candidates": 98,
+      "total": 868
+    },
+    "attempts": 1,
+    "latency_ms": 1250,
+    "error": null
+  },
+  {
+    "story_id": "US-13",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:13.135003+00:00",
+    "story": "Em uma versão do modelo, a classe Stakeholder (kind) foi registrada como supertipo direto da classe Requirement (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7a",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7a\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A restrição R7a estabelece que um «kind» não pode ser supertipo de outro «kind», pois cada «kind» fornece seu próprio princípio de identidade. A história relata que a classe Stakeholder (kind) foi registrada como supertipo direto da classe Requirement (kind), o que viola diretamente esta regra.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7a",
+      "entidade_faltante": null,
+      "justificativa": "A restrição R7a estabelece que um «kind» não pode ser supertipo de outro «kind», pois cada «kind» fornece seu próprio princípio de identidade. A história relata que a classe Stakeholder (kind) foi registrada como supertipo direto da classe Requirement (kind), o que viola diretamente esta regra."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 777,
+      "candidates": 122,
+      "total": 899
+    },
+    "attempts": 1,
+    "latency_ms": 6515,
+    "error": null
+  },
+  {
+    "story_id": "US-13",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:18.543895+00:00",
+    "story": "Em uma versão do modelo, a classe Stakeholder (kind) foi registrada como supertipo direto da classe Requirement (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7a",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7a\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A regra R7a determina que um «kind» não pode ser supertipo de outro «kind», o que é violado ao registrar Stakeholder («kind») como supertipo direto de Requirement («kind»).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7a",
+      "entidade_faltante": null,
+      "justificativa": "A regra R7a determina que um «kind» não pode ser supertipo de outro «kind», o que é violado ao registrar Stakeholder («kind») como supertipo direto de Requirement («kind»)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1082,
+      "candidates": 99,
+      "total": 1181
+    },
+    "attempts": 1,
+    "latency_ms": 907,
+    "error": null
+  },
+  {
+    "story_id": "US-14",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:26.350029+00:00",
+    "story": "Em um modelo alternativo, a classe Auditor (role) é supertipo direto de Pessoa (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7c\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Um tipo anti-rígido (role), como Auditor, não pode ser supertipo de um tipo rígido (kind), como Pessoa.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null,
+      "justificativa": "Um tipo anti-rígido (role), como Auditor, não pode ser supertipo de um tipo rígido (kind), como Pessoa."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1078,
+      "candidates": 85,
+      "total": 1163
+    },
+    "attempts": 1,
+    "latency_ms": 3297,
+    "error": null
+  },
+  {
+    "story_id": "US-14",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:31.876286+00:00",
+    "story": "Em um modelo alternativo, a classe Auditor (role) é supertipo direto de Pessoa (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7c\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A restrição R7c proíbe que um tipo anti-rígido («role») seja supertipo de um tipo rígido («kind»). A história afirma o oposto ao colocar a classe Auditor (role) como supertipo direto de Pessoa (kind).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null,
+      "justificativa": "A restrição R7c proíbe que um tipo anti-rígido («role») seja supertipo de um tipo rígido («kind»). A história afirma o oposto ao colocar a classe Auditor (role) como supertipo direto de Pessoa (kind)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 773,
+      "candidates": 110,
+      "total": 883
+    },
+    "attempts": 1,
+    "latency_ms": 1016,
+    "error": null
+  },
+  {
+    "story_id": "US-15",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:37.201240+00:00",
+    "story": "Em um modelo proposto, Revisor é um role que pode ser exercido independentemente de qualquer relação, passada ou presente.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7d",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7d\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Há uma contradição explícita com a regra R7d, pois a história afirma que o Revisor pode ser exercido independentemente de qualquer relação, enquanto R7d estabelece que um «role» é anti-rígido e depende de uma condição relacional.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7d",
+      "entidade_faltante": null,
+      "justificativa": "Há uma contradição explícita com a regra R7d, pois a história afirma que o Revisor pode ser exercido independentemente de qualquer relação, enquanto R7d estabelece que um «role» é anti-rígido e depende de uma condição relacional."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 777,
+      "candidates": 114,
+      "total": 891
+    },
+    "attempts": 1,
+    "latency_ms": 813,
+    "error": null
+  },
+  {
+    "story_id": "US-15",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:42.586318+00:00",
+    "story": "Em um modelo proposto, Revisor é um role que pode ser exercido independentemente de qualquer relação, passada ou presente.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7d",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\"status\":\"violacao\",\"tipo_erro\":\"contradicao\",\"restricao_violada\":\"R7d\",\"entidade_faltante\":null,\"justificativa\":\"O texto afirma que Revisor é um role exercido independentemente de qualquer relação, o que contradiz a regra R7d que estabelece que um role depende de uma condição relacional.\"}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7d",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma que Revisor é um role exercido independentemente de qualquer relação, o que contradiz a regra R7d que estabelece que um role depende de uma condição relacional."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1082,
+      "candidates": 75,
+      "total": 1157
+    },
+    "attempts": 1,
+    "latency_ms": 875,
+    "error": null
+  },
+  {
+    "story_id": "US-16",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:50.120284+00:00",
+    "story": "Em uma versão modificada do modelo, a classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, desvinculada de Requirement (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7b",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7b\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, o que viola a regra R7b.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7b",
+      "entidade_faltante": null,
+      "justificativa": "A classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, o que viola a regra R7b."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1103,
+      "candidates": 94,
+      "total": 1197
+    },
+    "attempts": 1,
+    "latency_ms": 3031,
+    "error": null
+  },
+  {
+    "story_id": "US-16",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:55:55.872014+00:00",
+    "story": "Em uma versão modificada do modelo, a classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, desvinculada de Requirement (kind).",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7b",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7b\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, violando a regra R7b.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7b",
+      "entidade_faltante": null,
+      "justificativa": "A classe Functional Requirement (subkind) foi mantida sem qualquer provedor de identidade (kind ou collective) como ancestral direto ou indireto, violando a regra R7b."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 798,
+      "candidates": 93,
+      "total": 891
+    },
+    "attempts": 1,
+    "latency_ms": 1250,
+    "error": null
+  },
+  {
+    "story_id": "US-17",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:02.941994+00:00",
+    "story": "O artefato A-17 foi registrado simultaneamente como Simple Artifact e como Composite Artifact dentro da partição mereológica {disjoint, complete}.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7e",
+      "restricoes_aceitas": [
+        "R7e",
+        "R3"
+      ],
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R3\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O artefato A-17 foi registrado simultaneamente como Simple Artifact e Composite Artifact, violando a regra R3 que estabelece que cada Artifact pertence a exatamente uma destas subclasses disjuntas.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "entidade_faltante": null,
+      "justificativa": "O artefato A-17 foi registrado simultaneamente como Simple Artifact e Composite Artifact, violando a regra R3 que estabelece que cada Artifact pertence a exatamente uma destas subclasses disjuntas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 782,
+      "candidates": 96,
+      "total": 878
+    },
+    "attempts": 1,
+    "latency_ms": 2562,
+    "error": null
+  },
+  {
+    "story_id": "US-17",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:16.666216+00:00",
+    "story": "O artefato A-17 foi registrado simultaneamente como Simple Artifact e como Composite Artifact dentro da partição mereológica {disjoint, complete}.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7e",
+      "restricoes_aceitas": [
+        "R7e",
+        "R3"
+      ],
+      "entidade_faltante": null
+    },
+    "raw_response": "{\"status\":\"violacao\",\"tipo_erro\":\"contradicao\",\"restricao_violada\":\"R3\",\"entidade_faltante\":null,\"justificativa\":\"O artefato A-17 foi registrado simultaneamente como Simple Artifact e como Composite Artifact, violando a regra R3 que estabelece que cada Artifact pertence a exatamente uma destas subclasses disjuntas.\"}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "entidade_faltante": null,
+      "justificativa": "O artefato A-17 foi registrado simultaneamente como Simple Artifact e como Composite Artifact, violando a regra R3 que estabelece que cada Artifact pertence a exatamente uma destas subclasses disjuntas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1087,
+      "candidates": 77,
+      "total": 1164
+    },
+    "attempts": 1,
+    "latency_ms": 9219,
+    "error": null
+  },
+  {
+    "story_id": "US-18",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:25.936316+00:00",
+    "story": "A engenheira de requisitos Marina é responsável pelo Requirement Document DR-18, que contém o Requirement Artifact RA-18 descrevendo exatamente 1 Requirement RQ-18, obtido do Requirements Stakeholder Rafael. Rafael demonstra interesse em RA-18. Há também o Requirements Stakeholder Helena registrado no projeto, mas não há menção de interesse de Helena em nenhum Requirement Artifact.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirement Artifact"
+    },
+    "raw_response": "{\"status\":\"violacao\",\"tipo_erro\":\"omissao\",\"restricao_violada\":\"R5\",\"entidade_faltante\":\"Requirement Artifact\",\"justificativa\":\"O Requirements Stakeholder Helena foi registrado mas não demonstra interesse em pelo menos 1 Requirement Artifact.\"}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirement Artifact",
+      "justificativa": "O Requirements Stakeholder Helena foi registrado mas não demonstra interesse em pelo menos 1 Requirement Artifact."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1135,
+      "candidates": 56,
+      "total": 1191
+    },
+    "attempts": 1,
+    "latency_ms": 4765,
+    "error": null
+  },
+  {
+    "story_id": "US-18",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:33.461704+00:00",
+    "story": "A engenheira de requisitos Marina é responsável pelo Requirement Document DR-18, que contém o Requirement Artifact RA-18 descrevendo exatamente 1 Requirement RQ-18, obtido do Requirements Stakeholder Rafael. Rafael demonstra interesse em RA-18. Há também o Requirements Stakeholder Helena registrado no projeto, mas não há menção de interesse de Helena em nenhum Requirement Artifact.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirement Artifact"
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": \"Requirement Artifact\",\n  \"justificativa\": \"A regra R5 estabelece que todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact. No entanto, o Requirements Stakeholder Helena foi registrado no projeto sem menção de interesse em nenhum Requirement Artifact.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirement Artifact",
+      "justificativa": "A regra R5 estabelece que todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact. No entanto, o Requirements Stakeholder Helena foi registrado no projeto sem menção de interesse em nenhum Requirement Artifact."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 830,
+      "candidates": 103,
+      "total": 933
+    },
+    "attempts": 1,
+    "latency_ms": 3016,
+    "error": null
+  },
+  {
+    "story_id": "US-19",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:43.625737+00:00",
+    "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R1\",\n  \"entidade_faltante\": \"Requirements Engineer\",\n  \"justificativa\": \"A regra R1 estabelece que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. O documento 'ERS-Pagamentos' é mencionado, mas não é atribuído explicitamente a um Requirements Engineer (Sofia é citada como responsável pelo módulo e pelo documento, mas não há menção formal do papel de Requirements Engineer responsável pelo artefato no recorte avaliado).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R1",
+      "entidade_faltante": "Requirements Engineer",
+      "justificativa": "A regra R1 estabelece que todo Requirement Document deve ter pelo menos 1 Requirements Engineer responsável. O documento 'ERS-Pagamentos' é mencionado, mas não é atribuído explicitamente a um Requirements Engineer (Sofia é citada como responsável pelo módulo e pelo documento, mas não há menção formal do papel de Requirements Engineer responsável pelo artefato no recorte avaliado)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 837,
+      "candidates": 133,
+      "total": 970
+    },
+    "attempts": 1,
+    "latency_ms": 5656,
+    "error": null
+  },
+  {
+    "story_id": "US-19",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:54.297226+00:00",
+    "story": "Como parte da especificação do módulo de pagamentos, a engenheira de requisitos Sofia é responsável por o documento de requisitos ERS-Pagamentos, que reúne a ficha de requisito F-101. Essa ficha detalha uma única exigência do sistema — emitir recibo em PDF — levantada junto ao cliente Tiago, parte interessada nos requisitos, que declara interesse na ficha F-101.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"omissao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": \"Requirements Stakeholder\",\n  \"justificativa\": \"A ficha de requisito F-101 (Requirement Artifact) tem interesse declarado apenas por Tiago, mas a regra R5 exige que cada Requirement Artifact tenha como interessado pelo menos 1 Requirements Stakeholder (a menção ao cliente Tiago indica a fonte do requisito, mas não formaliza o papel de Requirements Stakeholder demonstrando interesse estrito no artefato conforme a exigência bilateral da regra).\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "omissao",
+      "restricao_violada": "R5",
+      "entidade_faltante": "Requirements Stakeholder",
+      "justificativa": "A ficha de requisito F-101 (Requirement Artifact) tem interesse declarado apenas por Tiago, mas a regra R5 exige que cada Requirement Artifact tenha como interessado pelo menos 1 Requirements Stakeholder (a menção ao cliente Tiago indica a fonte do requisito, mas não formaliza o papel de Requirements Stakeholder demonstrando interesse estrito no artefato conforme a exigência bilateral da regra)."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1142,
+      "candidates": 141,
+      "total": 1283
+    },
+    "attempts": 1,
+    "latency_ms": 6172,
+    "error": null
+  },
+  {
+    "story_id": "US-20",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:56:59.943535+00:00",
+    "story": "O Requirement Artifact A-20 não descreve nenhum Requirement. A Requirements Stakeholder Rosa declara interesse em A-20.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R4\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto afirma que o Requirement Artifact A-20 não descreve nenhum Requirement, mas a regra R4 determina que cada Requirement Artifact descreve exatamente 1 Requirement.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma que o Requirement Artifact A-20 não descreve nenhum Requirement, mas a regra R4 determina que cada Requirement Artifact descreve exatamente 1 Requirement."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1083,
+      "candidates": 89,
+      "total": 1172
+    },
+    "attempts": 1,
+    "latency_ms": 1125,
+    "error": null
+  },
+  {
+    "story_id": "US-20",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:08.071206+00:00",
+    "story": "O Requirement Artifact A-20 não descreve nenhum Requirement. A Requirements Stakeholder Rosa declara interesse em A-20.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R4\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto afirma explicitamente que o Requirement Artifact A-20 não descreve nenhum Requirement, o que viola a regra R4 que exige que todo Requirement Artifact descreva exatamente 1 Requirement.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R4",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma explicitamente que o Requirement Artifact A-20 não descreve nenhum Requirement, o que viola a regra R4 que exige que todo Requirement Artifact descreva exatamente 1 Requirement."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 778,
+      "candidates": 94,
+      "total": 872
+    },
+    "attempts": 1,
+    "latency_ms": 3625,
+    "error": null
+  },
+  {
+    "story_id": "US-21",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:16.410531+00:00",
+    "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R6\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A regra R6 estabelece que todo Requirement Document contém pelo menos 1 Requirement Artifact e um Requirement Artifact pertence a no máximo 1 Requirement Document. O texto afirma explicitamente que 'O Requirement Artifact A-21 não pertence a nenhum Requirement Document', o que contradiz a obrigação de pertença.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null,
+      "justificativa": "A regra R6 estabelece que todo Requirement Document contém pelo menos 1 Requirement Artifact e um Requirement Artifact pertence a no máximo 1 Requirement Document. O texto afirma explicitamente que 'O Requirement Artifact A-21 não pertence a nenhum Requirement Document', o que contradiz a obrigação de pertença."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 794,
+      "candidates": 117,
+      "total": 911
+    },
+    "attempts": 2,
+    "latency_ms": 3484,
+    "error": null
+  },
+  {
+    "story_id": "US-21",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:21.893875+00:00",
+    "story": "O Requirement Artifact A-21 não pertence a nenhum Requirement Document. Descreve exatamente um Requirement Q-21, obtido da Requirements Stakeholder Bia, que declara interesse em A-21.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R6\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto afirma que o Requirement Artifact A-21 não pertence a nenhum Requirement Document, o que viola a regra R6, que determina que cada Requirement Document contém pelo menos 1 Requirement Artifact e, pela estrutura do recorte, implica que um artefato deve estar contido em documento quando exigido, mas principalmente contradiz o requisito estrutural de pertinência.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R6",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma que o Requirement Artifact A-21 não pertence a nenhum Requirement Document, o que viola a regra R6, que determina que cada Requirement Document contém pelo menos 1 Requirement Artifact e, pela estrutura do recorte, implica que um artefato deve estar contido em documento quando exigido, mas principalmente contradiz o requisito estrutural de pertinência."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1099,
+      "candidates": 128,
+      "total": 1227
+    },
+    "attempts": 1,
+    "latency_ms": 968,
+    "error": null
+  },
+  {
+    "story_id": "US-22",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:34.276651+00:00",
+    "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R3\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto afirma que o Artifact A-22 não é Information Item, Document nem Software Item, o que contradiz a regra R3 (ou R8), pois todo Artifact pertence a uma das subclasses disjuntas.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R3",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma que o Artifact A-22 não é Information Item, Document nem Software Item, o que contradiz a regra R3 (ou R8), pois todo Artifact pertence a uma das subclasses disjuntas."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1078,
+      "candidates": 100,
+      "total": 1178
+    },
+    "attempts": 2,
+    "latency_ms": 7875,
+    "error": null
+  },
+  {
+    "story_id": "US-22",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:45.635974+00:00",
+    "story": "O Artifact A-22 é um Simple Artifact e não é Information Item, Document nem Software Item.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R8\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto afirma explicitamente que o Artifact A-22 não é Information Item, o que contradiz a regra R8 que estabelece que todo Requirement Artifact (subtipo de Simple Artifact) é subtipo de Information Item.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R8",
+      "entidade_faltante": null,
+      "justificativa": "O texto afirma explicitamente que o Artifact A-22 não é Information Item, o que contradiz a regra R8 que estabelece que todo Requirement Artifact (subtipo de Simple Artifact) é subtipo de Information Item."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 773,
+      "candidates": 101,
+      "total": 874
+    },
+    "attempts": 1,
+    "latency_ms": 6843,
+    "error": null
+  },
+  {
+    "story_id": "US-23",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:57:55.475347+00:00",
+    "story": "O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R5",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O texto declara explicitamente que o Requirements Stakeholder Rui não tem interesse em nenhum Requirement Artifact, o que contradiz a regra R5 ('Todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact').\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R5",
+      "entidade_faltante": null,
+      "justificativa": "O texto declara explicitamente que o Requirements Stakeholder Rui não tem interesse em nenhum Requirement Artifact, o que contradiz a regra R5 ('Todo Requirements Stakeholder deve demonstrar interesse em pelo menos 1 Requirement Artifact')."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 767,
+      "candidates": 100,
+      "total": 867
+    },
+    "attempts": 1,
+    "latency_ms": 5329,
+    "error": null
+  },
+  {
+    "story_id": "US-23",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:58:02.296162+00:00",
+    "story": "O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact.",
+    "ground_truth": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R5",
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R5\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact, o que contradiz a regra R5 que exige que cada Requirements Stakeholder demonstre interesse em pelo menos 1 Requirement Artifact.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R5",
+      "entidade_faltante": null,
+      "justificativa": "O Requirements Stakeholder Rui declara que não tem interesse em nenhum Requirement Artifact, o que contradiz a regra R5 que exige que cada Requirements Stakeholder demonstre interesse em pelo menos 1 Requirement Artifact."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1072,
+      "candidates": 96,
+      "total": 1168
+    },
+    "attempts": 1,
+    "latency_ms": 2313,
+    "error": null
+  },
+  {
+    "story_id": "US-24",
+    "condition": "examples",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:58:08.058264+00:00",
+    "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7c\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"Ocorre violação da regra R7c, pois um tipo anti-rígido ('role', Revisor) é apresentado como subtipo direto de um tipo rígido ('kind', Pessoa), violando a restrição de rigidez entre supertipo e subtipo.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null,
+      "justificativa": "Ocorre violação da regra R7c, pois um tipo anti-rígido ('role', Revisor) é apresentado como subtipo direto de um tipo rígido ('kind', Pessoa), violando a restrição de rigidez entre supertipo e subtipo."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 1083,
+      "candidates": 111,
+      "total": 1194
+    },
+    "attempts": 1,
+    "latency_ms": 1265,
+    "error": null
+  },
+  {
+    "story_id": "US-24",
+    "condition": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "timestamp": "2026-12-22T00:58:14.080651+00:00",
+    "story": "No modelo, a classe Revisor (role) é subtipo de Pessoa (kind) e depende da participação em uma revisão.",
+    "ground_truth": {
+      "status": "valido",
+      "tipo_erro": "nenhum",
+      "restricao_violada": null,
+      "entidade_faltante": null
+    },
+    "raw_response": "{\n  \"status\": \"violacao\",\n  \"tipo_erro\": \"contradicao\",\n  \"restricao_violada\": \"R7c\",\n  \"entidade_faltante\": null,\n  \"justificativa\": \"A classe Revisor (role), que é um tipo anti-rígido, é declarada como subtipo direto de Pessoa (kind), que é um tipo rígido. A regra R7c proíbe que um tipo anti-rígido seja supertipo de um tipo rígido e exige que a rigidez do subtipo seja compatível com a do supertipo.\"\n}",
+    "parsed": {
+      "status": "violacao",
+      "tipo_erro": "contradicao",
+      "restricao_violada": "R7c",
+      "entidade_faltante": null,
+      "justificativa": "A classe Revisor (role), que é um tipo anti-rígido, é declarada como subtipo direto de Pessoa (kind), que é um tipo rígido. A regra R7c proíbe que um tipo anti-rígido seja supertipo de um tipo rígido e exige que a rigidez do subtipo seja compatível com a do supertipo."
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": [],
+    "tokens": {
+      "prompt": 778,
+      "candidates": 134,
+      "total": 912
+    },
+    "attempts": 1,
+    "latency_ms": 1516,
+    "error": null
+  }
+]

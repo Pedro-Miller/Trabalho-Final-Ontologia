@@ -22,5 +22,11 @@ venv/
 .DS_Store
 Thumbs.db
 # Rodadas locais com prompts e respostas
-/runs/
+/runs/*
+!/runs/v2/
+!/runs/v3/
+/runs/v[23]/*
+!/runs/v[23]/manifest.json
+!/runs/v[23]/results_raw.json
+!/runs/v[23]/metrics.json
 /data/results/chat_logs/

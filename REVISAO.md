@@ -6,7 +6,7 @@
 |---|---|---|
 | main, f699ba4 | 15 histórias sintéticas, 30 respostas, catálogo de 33 relações | Base do artigo inicial em PDF. A execução usou os prompts e o bloco de regras dessa versão. |
 | dev/giulia, 0a95d4b | 23 arquivos alterados ou adicionados. Catálogo de 41 relações, 19 histórias no conjunto estendido, scripts de avaliação, chat, gráficos e relatório Word | O Gemini ampliou a implementação. Os arquivos user_stories.json e results_raw.json continuaram idênticos aos da main. |
-| Continuação em dev/giulia | 24 histórias, 48 prompts, testes locais e avaliação por rodada | Sem resultados novos da API. As métricas da main permanecem históricas. |
+| Continuação em dev/giulia | 24 histórias, 48 prompts, testes locais e avaliação por rodada | Etapa de preparação para a segunda e a terceira rodadas. Os resultados finais estão em runs/v2 e runs/v3. |
 
 O ganho do primeiro commit de desenvolvimento foi incluir GORO, preservar metadados de derivação e agregação, explicitar as duas direções de R5 e permitir recalcular métricas. A seleção das relações ainda é específica do ReqON. O arquivo de estereótipos é uma entrada manual. Verificar identidade e nome de classe não comprova seu estereótipo.
 
