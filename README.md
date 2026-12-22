@@ -1,14 +1,14 @@
 # Auditoria de User Stories com Apoio de Ontologias Fundamentadas em UFO
 
-[Artigo final em Word](report/Relatorio_Auditoria_User_Stories_UFO_v3.docx)
+[Relatório final em Word](report/Relatorio_Final_Ontologias_LLMs.docx)
 
 | Experimento | Implementação | Desenho | Artefatos |
 |---|---|---|---|
 | 1 · Viabilidade | Regras redigidas manualmente, commit `f699ba4` | 15 histórias, duas condições, 30 respostas | [Casos](data/user_stories.json) · [respostas](data/results/results_raw.json) · [métricas](data/results/metrics.json) |
-| 2 · Ampliação | Geração das multiplicidades a partir do ReqON | 24 histórias, duas condições, 48 respostas | [Entradas e resultados](runs/v2) · [relatório da rodada](report/Relatorio_Auditoria_User_Stories_UFO_v2.docx) |
+| 2 · Ampliação | Geração das multiplicidades a partir do ReqON | 24 histórias, duas condições, 48 respostas | [Entradas e resultados](runs/v2) |
 | 3 · Comparação controlada | Mesmo auditor, quatro formas de apresentar o contexto | 24 histórias, 96 decisões. A e C vêm do experimento 2. B e D acrescentam 48 respostas | [Consultas e respostas adicionais](runs/v3) · [métricas das quatro condições](runs/v3/metrics.json) |
 
-Para recalcular os resultados da entrega, execute `python scripts/evaluate.py --run-dir runs/v2` e `python scripts/controlled.py evaluate`. O comando `python scripts/build_report_v3.py` gera o artigo. Os scripts de coleta são necessários apenas para novas consultas.
+Para verificar os testes e recalcular as métricas da entrega localmente (sem chave de API), execute `python -m unittest discover -s tests -v`, `python scripts/controlled.py check`, `python scripts/evaluate.py --run-dir runs/v2` e `python scripts/controlled.py evaluate`. Os scripts de coleta (`run_audit.py` e `controlled.py run`) são necessários apenas para novas consultas à API.
 
 ## Sumário
 - [Ontologia reutilizada](#ontologia-reutilizada)
@@ -99,8 +99,9 @@ O script `scripts/extract_constraints.py` percorre `ontology.json` (pacote `/Req
 4. Dataset de referência com ground truth (`data/user_stories.json`, 15 casos) e dataset estendido (`data/user_stories_extended.json`, 24 casos cobrindo também `R7b`, `R7e`, `R5` inversa e caso adversarial em português natural)
 5. Execução (`scripts/run_audit.py`) → `runs/v2/manifest.json` e `runs/v2/results_raw.json`
 6. Avaliação (`scripts/evaluate.py --run-dir runs/v2`) → `runs/v2/metrics.json`
-7. Análise qualitativa, figuras e gerador de DOCX permanecem específicos da rodada histórica.
+7. Comparação controlada (`scripts/controlled.py`) → `runs/v3/manifest.json`, `runs/v3/results_raw.json` e `runs/v3/metrics.json`
 8. Auditoria interativa (`scripts/chat_audit.py`) → `data/results/chat_logs/`
+9. Relatório final consolidado → `report/Relatorio_Final_Ontologias_LLMs.docx`
 
 ---
 
@@ -194,28 +195,34 @@ A terceira rodada combina A (sem regras) e C (regras bidirecionais) de runs/v2 c
 
 A partir da raiz do projeto, com a rodada v2 completa:
 
-    python scripts/controlled.py check
-    python scripts/controlled.py run
-    python scripts/controlled.py evaluate
-    python scripts/build_report_v3.py
+```bash
+python scripts/controlled.py check
+python scripts/controlled.py run       # opcional (requer GEMINI_API_KEY em .env)
+python scripts/controlled.py evaluate
+```
 
-O primeiro comando compara as histórias, os parâmetros e todos os prompts de A e C. O segundo usa a API para os pares pendentes de B e D, alternando a ordem por história. Os dois últimos são locais. A geração do Word requer python-docx, Pillow, as fontes Calibri e o Word original da pasta report como modelo. O texto analítico do gerador descreve os resultados observados e precisa de revisão se as respostas mudarem.
+O primeiro comando compara as histórias, os parâmetros e todos os prompts de A e C. O segundo usa a API para os pares pendentes de B e D, alternando a ordem por história. O terceiro é local e recalcula `runs/v3/metrics.json`.
 
-Cada pasta publicada inclui o manifesto, as respostas finais e as métricas. Para testar outra configuração, use uma nova pasta de execução.
+Cada pasta publicada (`runs/v2` e `runs/v3`) inclui o manifesto, as respostas finais e as métricas. Para testar outra configuração, use uma nova pasta de execução.
 
-### Consumo de tokens na auditoria
+### Oportunidades técnicas e consumo de tokens
 
 Nas 24 histórias, B usou 21.684 tokens e C usou 23.374. As regras simples pouparam 1.690 tokens (7,2%) e as duas condições acertaram 17 histórias, detectaram as 16 violações e geraram sete falsos positivos. A economia observada inclui 576 tokens de entrada e 1.114 de saída. B e C discordaram em US-02 e US-03.
 
 Em D, acrescentar três exemplos à entrada de C custou 6.744 tokens de entrada adicionais, ou 281 por história. Os falsos positivos caíram de sete para quatro, mas duas omissões passaram despercebidas. Para reduzir o consumo preservando essa capacidade de reconhecer histórias válidas, propomos testar os mesmos três exemplos da biblioteca em formato abreviado. Cada exemplo pode ocupar uma linha com a evidência textual, o veredito, o tipo de erro e a regra. A descrição dos cinco campos do JSON fica uma única vez nas instruções gerais.
 
-Para medir o efeito dessa abreviação, reutilizar as respostas de D como referência e executar somente a nova condição nas mesmas 24 histórias, com o mesmo modelo, regras e parâmetros. Comparar entrada e saída separadamente, os quatro falsos positivos e as duas omissões de D, além da matriz de confusão completa. A economia e a qualidade dessa variante ainda precisam de medição.
+Além disso, a inspeção qualitativa de `runs/v2` e `runs/v3` aponta duas melhorias diretas para uma eventual rodada `v4`:
+1. **Inverter a ordem dos campos no JSON (`justificativa` antes de `status`):** como o modelo não gera *thinking tokens* (`thoughts=0`), emitir `status` primeiro força o veredito antes da análise (observado em `US-03` e `US-19` na condição C, em que a justificativa conclui `valido` após registrar `violacao`).
+2. **Esclarecer a redação de `R7c`:** substituir a ambiguidade *"a rigidez do subtipo deve ser compatível com a do supertipo"* por formulação explícita de que um tipo anti-rígido (`role`/`phase`) **pode** especializar um tipo rígido (`kind`), proibindo apenas a inversão (anti-rígido como supertipo de rígido), o que atacaria diretamente o falso positivo unânime em `US-24`.
+
+Para medir o efeito dessas alterações, reutilizar as respostas existentes como referência e executar somente a nova condição nas mesmas 24 histórias, com o mesmo modelo, regras e parâmetros, comparando entrada/saída, falsos positivos, omissões e matriz de confusão completa.
 
 ## Estrutura do repositório
 
 ```
 Trabalho-Final-Ontologia/
 ├── README.md
+├── REVISAO.md
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -224,30 +231,39 @@ Trabalho-Final-Ontologia/
 │   ├── restricoes.json                # 12 regras (R1–R6, R7a–R7e, R8)
 │   ├── restricoes_full.json           # 41 relações canônicas do ReqON
 │   ├── estereotipos_reqon.json        # 16 classes-âncora com estereótipos do artigo
-│   ├── user_stories.json              # 15 histórias de referência (ground truth)
-│   ├── user_stories_extended.json     # 24 histórias (inclui R7b, R7e, R5 inversa e caso adversarial)
+│   ├── user_stories.json              # 15 histórias da rodada inicial (ground truth)
+│   ├── user_stories_extended.json     # 24 histórias das rodadas v2 e v3
 │   ├── restrictions_block.txt         # bloco pronto para {restrictions_block}
-│   └── results/
+│   └── results/                       # artefatos da rodada inicial (15 histórias)
 │       ├── results_raw.json           # 30 entradas (execução de referência 15/12/2026)
-│       ├── metrics.json               # métricas formais consolidadas
-│       ├── qualitative_analysis.md    # análise qualitativa dos erros e divergências
-│       ├── interactive_audit.md       # síntese da auditoria interativa
-│       └── chat_logs/                 # logs JSON de novas sessões interativas
-├── scripts/
-│   ├── extract_constraints.py         # extração e validação contra ontology.json
-│   ├── build_restrictions_block.py    # formata {restrictions_block} (módulo reutilizável)
-│   ├── run_audit.py                   # execução via Gemini API (com validação de schema)
-│   ├── evaluate.py                    # cálculo formal de métricas e matriz de confusão
-│   ├── analyze_errors.py              # geração da análise qualitativa
-│   ├── chat_audit.py                  # auditoria interativa multi-turno (/test, /save)
-│   ├── generate_figures.py            # figuras 300 DPI em português
-│   └── build_report_docx.py           # geração do relatório final em .docx
+│       ├── metrics.json               # métricas formais da rodada inicial
+│       ├── qualitative_analysis.md    # análise qualitativa da rodada inicial
+│       └── interactive_audit.md       # síntese da auditoria interativa
+├── runs/
+│   ├── v2/                            # rodada 2 (24 histórias: A baseline e C augmented)
+│   │   ├── manifest.json
+│   │   ├── results_raw.json
+│   │   └── metrics.json
+│   └── v3/                            # rodada 3 (24 histórias: B simple e D examples)
+│       ├── manifest.json
+│       ├── results_raw.json
+│       └── metrics.json
 ├── prompts/
-│   ├── baseline.txt
-│   └── augmented.txt
+│   ├── baseline.txt                   # condição A (sem regras)
+│   ├── augmented.txt                  # condição C (regras bidirecionais geradas do modelo)
+│   ├── simple_controlled.txt          # variante curta de R1/R2/R4/R5/R6 (condição B)
+│   └── examples_controlled.txt        # 3 exemplos didáticos de outro domínio (condição D)
+├── scripts/
+│   ├── extract_constraints.py         # extração dinâmica e validação contra ontology.json
+│   ├── build_restrictions_block.py    # formata {restrictions_block} (módulo reutilizável)
+│   ├── run_audit.py                   # execução via Gemini API (manifesto + validação de schema)
+│   ├── controlled.py                  # desenho pareado de 4 condições (check/run/evaluate)
+│   ├── evaluate.py                    # cálculo formal de métricas e matriz de confusão
+│   ├── analyze_errors.py              # análise qualitativa da rodada inicial (15 histórias)
+│   └── chat_audit.py                  # auditoria interativa multi-turno (/test, /save)
+├── tests/
+│   ├── test_pipeline.py               # testes de mutação, limites, retomada e referência
+│   └── test_controlled.py             # testes de invariantes do desenho pareado A/B/C/D
 └── report/
-    ├── figures/
-    │   ├── fig1_tokens.png
-    │   └── fig2_status_by_category.png
-    └── Relatorio_Auditoria_User_Stories_UFO.docx
+    └── Relatorio_Final_Ontologias_LLMs.docx
 ```

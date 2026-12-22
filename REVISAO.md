@@ -30,4 +30,4 @@ O resultado mede conformidade textual com o recorte fornecido. A omissão docume
 - revisaoGenEsp20262, slides 9–10. Independência entre cobertura e disjunção.
 - Part-of 1 2026, slides 3–4. Agregação e composição. Em R6 a exclusividade vem do limite 0..1. A regra de dois componentes de Composite Artifact está fora das doze regras selecionadas.
 
-Para reprodução, consulte o README. A análise qualitativa, as figuras e o gerador de Word originais permanecem vinculados ao experimento de 15 casos. Não os utilize para comunicar a rodada ampliada sem adaptar as tabelas e revisar as interpretações.
+Para reprodução, consulte o README. O relatório final consolidado está em `report/Relatorio_Final_Ontologias_LLMs.docx` (os scripts geradores de relatório e os rascunhos intermediários foram removidos da branch para manter apenas o pipeline, os testes, os dados das execuções e o artigo final).

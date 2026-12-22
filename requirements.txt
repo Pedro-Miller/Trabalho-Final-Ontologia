@@ -1,7 +1,2 @@
-# Os scripts centrais (extract_constraints.py, build_restrictions_block.py,
-# run_audit.py, evaluate.py, analyze_errors.py, chat_audit.py) usam apenas a
-# biblioteca padrão do Python (>= 3.10).
-# Dependências opcionais para geração de gráficos e do relatório em DOCX:
-matplotlib>=3.8
-numpy>=1.26
-python-docx>=1.2
+# Os scripts do pipeline e a suíte de testes usam apenas a biblioteca padrão
+# do Python (>= 3.10). Não há dependências externas obrigatórias.
