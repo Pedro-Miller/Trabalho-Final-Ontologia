@@ -1,0 +1,9 @@
+Exemplos didáticos de outro domínio. Os códigos X valem apenas para os exemplos.
+X1: Cada empréstimo exige pelo menos um leitor. X2: Cada exemplar pode estar em no máximo um empréstimo ativo.
+Texto: A leitora Lia realizou o empréstimo E7 de um exemplar.
+{"status":"valido","tipo_erro":"nenhum","restricao_violada":null,"entidade_faltante":null,"justificativa":"Lia identifica a leitora de E7 e o exemplar não aparece em outro empréstimo ativo."}
+Texto: O empréstimo E8 foi registrado ontem. O texto não indica o leitor.
+{"status":"violacao","tipo_erro":"omissao","restricao_violada":"X1","entidade_faltante":"Leitor","justificativa":"Falta identificar o leitor de E8."}
+Texto: O mesmo exemplar consta em dois empréstimos ativos de leitores diferentes.
+{"status":"violacao","tipo_erro":"contradicao","restricao_violada":"X2","entidade_faltante":null,"justificativa":"Os dois empréstimos ativos excedem o máximo de um por exemplar."}
+Na história avaliada, use apenas as regras R do recorte acima.

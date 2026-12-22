@@ -1,6 +1,6 @@
 # Auditoria de User Stories com Apoio de Ontologias Fundamentadas em UFO
 
-A execução de referência pertence à `main` (`f699ba4`). Os resultados publicados descrevem as 15 histórias e os prompts daquela versão. O relatório Word, os gráficos e a análise qualitativa adicionados em `0a95d4b` documentam essa rodada. A versão de desenvolvimento usa 24 histórias e exige nova execução para medir seu desempenho.
+A execução de referência pertence à `main` (`f699ba4`). Os resultados publicados descrevem as 15 histórias e os prompts daquela versão. O relatório Word, os gráficos e a análise qualitativa adicionados em `0a95d4b` documentam essa rodada. A segunda rodada usou 24 histórias e a terceira comparou quatro condições sobre esses mesmos textos. Consulte a seção de comparação controlada e o relatório v3 para os resultados atuais.
 
 Veja a [revisão das mudanças e decisões metodológicas](REVISAO.md).
 
@@ -181,6 +181,29 @@ python scripts/chat_audit.py US-05
 A reavaliação histórica grava em `runs/reference/metrics.json`. O manifesto das novas rodadas congela histórias, gabaritos, modelo, parâmetros e prompts renderizados. Somente o texto da história entra no prompt de cada caso. Para trocar a configuração, escolha outra pasta. Uma execução parcial pode ser retomada com o mesmo comando. Guarde a pasta da rodada usada na entrega, pois `runs/` é local e ignorada pelo Git.
 
 ---
+
+## Comparação controlada
+
+A terceira rodada combina A (sem regras) e C (regras bidirecionais) de runs/v2 com B (regras simples) e D (regras bidirecionais com exemplos) de runs/v3. A condição B adapta cinco frases de f699ba4. Mantém a informação sobre derivação de R2 e o interesse inverso de R5. As outras sete regras são idênticas às de C. Os três exemplos de D usam uma biblioteca e os identificadores fictícios X1 e X2.
+
+A partir da raiz do projeto, com a rodada v2 completa:
+
+    python scripts/controlled.py check
+    python scripts/controlled.py run
+    python scripts/controlled.py evaluate
+    python scripts/build_report_v3.py
+
+O primeiro comando compara as histórias, os parâmetros e todos os prompts de A e C. O segundo usa a API para os pares pendentes de B e D, alternando a ordem por história. Os dois últimos são locais. A geração do Word requer python-docx, Pillow, as fontes Calibri e o Word original da pasta report como modelo. O texto analítico do gerador descreve os resultados observados e precisa de revisão se as respostas mudarem.
+
+Os manifestos e as respostas ficam em runs/, fora do Git. Para transportar o experimento, preserve as pastas v2 e v3 com manifest.json, results_raw.json e metrics.json. Em um clone sem esses arquivos, executar novamente as consultas pode produzir resultados diferentes.
+
+### Consumo de tokens na auditoria
+
+Nas 24 histórias, B usou 21.684 tokens e C usou 23.374. As regras simples pouparam 1.690 tokens (7,2%) e as duas condições acertaram 17 histórias, detectaram as 16 violações e geraram sete falsos positivos. A economia observada inclui 576 tokens de entrada e 1.114 de saída. B e C discordaram em US-02 e US-03.
+
+Em D, acrescentar três exemplos à entrada de C custou 6.744 tokens de entrada adicionais, ou 281 por história. Os falsos positivos caíram de sete para quatro, mas duas omissões passaram despercebidas. Para reduzir o consumo preservando essa capacidade de reconhecer histórias válidas, propomos testar os mesmos três exemplos da biblioteca em formato abreviado. Cada exemplo pode ocupar uma linha com a evidência textual, o veredito, o tipo de erro e a regra. A descrição dos cinco campos do JSON fica uma única vez nas instruções gerais.
+
+Para medir o efeito dessa abreviação, reutilizar as respostas de D como referência e executar somente a nova condição nas mesmas 24 histórias, com o mesmo modelo, regras e parâmetros. Comparar entrada e saída separadamente, os quatro falsos positivos e as duas omissões de D, além da matriz de confusão completa. A economia e a qualidade dessa variante ainda precisam de medição.
 
 ## Estrutura do repositório
 

@@ -156,7 +156,7 @@ def validate_audit_schema(parsed, condition: str = "augmented"):
 
     if (status == "valido") != (tipo_erro == "nenhum"):
         errors.append("status e tipo_erro incompatíveis")
-    if condition == "augmented" and (status == "violacao") != (restr is not None):
+    if condition != "baseline" and (status == "violacao") != (restr is not None):
         errors.append("ID obrigatório somente nas violações com contexto")
     if tipo_erro != "omissao" and parsed.get("entidade_faltante") is not None:
         errors.append("entidade_faltante fora de omissão")
@@ -215,18 +215,23 @@ def run():
         return
     if not api_key or not model:
         parser.error("Defina GEMINI_API_KEY e GEMINI_MODEL no ambiente ou .env.")
-    path = args.run_dir / "results_raw.json"
-    manifest = args.run_dir / "manifest.json"
+    execute_plans(args.run_dir, historias, plans, model, api_key, limit)
+
+
+def execute_plans(run_dir, historias, plans, model, api_key, limit=None):
+    """Executa apenas os pares pendentes da configuração congelada."""
+    path = run_dir / "results_raw.json"
+    manifest = run_dir / "manifest.json"
     config = {
         "model": model, "generation": GENERATION, "stories": historias,
         "prompts": [{"story_id": h["id"], "condition": c, "text": t} for h, c, t in plans],
     }
-    args.run_dir.mkdir(parents=True, exist_ok=True)
+    run_dir.mkdir(parents=True, exist_ok=True)
     if manifest.exists():
         if json.loads(manifest.read_text(encoding="utf-8")) != config:
-            parser.error("Configuração alterada. Escolha outro --run-dir.")
+            raise SystemExit("Configuração alterada. Escolha outro --run-dir.")
     elif path.exists():
-        parser.error("Resultados sem manifesto. Escolha outro --run-dir.")
+        raise SystemExit("Resultados sem manifesto. Escolha outro --run-dir.")
     else:
         manifest.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
     all_entries = load_results(path)
@@ -333,8 +338,13 @@ def run():
         all_entries = [e for e in all_entries if (e["story_id"], e["condition"]) != (sid, condition)]
         all_entries.append(entry)
         save_results(path, all_entries)
+        label = "OK" if entry["schema_ok"] else "ERRO"
+        if error and "API_KEY_INVALID" in error:
+            raise SystemExit("[ERRO] Chave recusada pelo Gemini. Confira GEMINI_API_KEY sem os sinais < e >.")
+        if error:
+            print("  Falha:", error.split(":")[0] if error.startswith("HTTP ") else "erro de rede")
         print(
-            f"  [OK] parse_ok={entry['parse_ok']} schema_ok={entry['schema_ok']} "
+            f"  [{label}] parse_ok={entry['parse_ok']} schema_ok={entry['schema_ok']} "
             f"attempts={entry['attempts']} latency_ms={entry['latency_ms']} tokens={entry['tokens']}"
         )
 
